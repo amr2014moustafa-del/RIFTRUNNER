@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحرب العالمية الثانية | وثائقي متحرك</title>
+<style>
+:root{--gold:#e6bd67;--ink:#08121d;--blue:#17324b;--paper:#e8dfca}
+*{box-sizing:border-box}body{margin:0;background:#050b12;color:#f6f0e5;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+.stage{height:100vh;min-height:540px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#20384c 0,#0b1724 48%,#050b12 100%)}
+.top{position:absolute;top:22px;right:5vw;left:5vw;display:flex;justify-content:space-between;align-items:center;color:#c8d0d5;font-size:13px;letter-spacing:1px}
+.brand{color:var(--gold);font-weight:bold}
+.scene{width:min(1100px,92vw);height:min(620px,78vh);position:relative;border:1px solid #71808b55;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#172b3b,#0b1723 68%);box-shadow:0 25px 90px #0009}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#07111b88),radial-gradient(circle at 70% 40%,#c49a4522,transparent 35%);pointer-events:none}
+.eyebrow{position:absolute;top:28px;right:34px;color:var(--gold);font-size:13px;letter-spacing:2px}
+h1{position:absolute;top:58px;right:34px;margin:0;font-size:clamp(27px,4vw,48px);max-width:62%;line-height:1.3}
+.sub{position:absolute;top:125px;right:36px;color:#c5d0d7;font-size:15px}
+.map{position:absolute;width:57%;height:64%;left:4%;top:17%;opacity:.95}
+.land{fill:#a8a28e;stroke:#e7d9b5;stroke-width:2;stroke-linejoin:round}
+.border{fill:none;stroke:#263d4b;stroke-width:2;stroke-dasharray:4 5}
+.route{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:8 9;animation:dash 7s linear infinite}
+.pin{fill:#e9bd65;stroke:#fff1c5;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s infinite}
+.presenter{position:absolute;bottom:0;right:4%;width:210px;height:265px;z-index:2}
+.head{position:absolute;top:18px;right:63px;width:88px;height:88px;border-radius:50%;background:#d9a36f;border:4px solid #172536}
+.hair{position:absolute;top:11px;right:60px;width:94px;height:38px;background:#27252a;border-radius:55% 55% 20% 20%;z-index:2}
+.body{position:absolute;bottom:-35px;right:30px;width:150px;height:185px;background:#ba8649;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border:3px solid #f1c879}
+.arm{position:absolute;top:124px;right:18px;width:112px;height:17px;background:#d9a36f;border-radius:15px;transform:rotate(-24deg);transform-origin:right center;animation:point 3s ease-in-out infinite}
+.hand{position:absolute;top:95px;right:4px;width:25px;height:25px;border-radius:50%;background:#d9a36f}
+.caption{position:absolute;bottom:26px;right:28px;left:28px;min-height:88px;padding:17px 22px;background:#06101bdc;border:1px solid #e6bd6755;border-radius:12px;z-index:4;display:flex;align-items:center;gap:15px}
+.caption b{color:var(--gold);white-space:nowrap}.caption p{margin:0;font-size:clamp(14px,1.6vw,19px);line-height:1.8}
+.controls{position:absolute;bottom:16px;left:5vw;display:flex;gap:9px;z-index:8}
+button{background:#13283a;color:#f7f0e3;border:1px solid #d8b76d88;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px}button:hover{background:#29445b}
+.progress{position:absolute;bottom:0;right:0;left:0;height:4px;background:#ffffff22}.bar{height:100%;width:0;background:var(--gold);transition:width .5s}
+@keyframes dash{to{stroke-dashoffset:-170}}@keyframes pulse{50%{transform:scale(1.5);filter:drop-shadow(0 0 8px #f0c36d)}}@keyframes point{50%{transform:rotate(-7deg)}}
+@media(max-width:700px){.map{width:80%;left:0;top:24%;opacity:.65}.presenter{transform:scale(.7);transform-origin:bottom right;right:-10px}.caption{bottom:15px;right:12px;left:12px}.caption b{display:none}h1{max-width:85%}.sub{top:145px}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="top"><span class="brand">وثائقي متحرك • MADE BY AMR</span><span id="count">المشهد ١ / ٦</span></div>
+ <main class="scene">
+  <div class="eyebrow" id="eyebrow">الجذور</div>
+  <h1 id="title">عالمٌ لم يتعافَ بعد</h1>
+  <div class="sub" id="subtitle">أوروبا بين الحربين العالميتين</div>
+  <svg class="map" viewBox="0 0 700 420" role="img" aria-label="خريطة توضيحية مبسطة لأوروبا وشمال أفريقيا">
+   <path class="land" d="M90 105 145 60 205 76 245 45 295 68 332 42 390 70 430 60 466 100 520 90 555 130 520 165 545 200 500 220 465 205 430 245 390 230 355 270 320 250 285 285 250 260 220 290 180 260 145 235 115 205 80 180Z"/>
+   <path class="land" d="M130 280 210 270 280 295 355 285 430 310 500 290 565 315 540 365 470 370 400 350 330 375 250 350 180 360 120 330Z"/>
+   <path class="border" d="M160 100 190 160 170 220M260 70 280 150 250 260M360 65 370 150 350 260M455 100 430 170 470 240"/>
+   <path class="route" id="route" d="M245 140 Q330 100 420 155 T510 220"/>
+   <circle class="pin" id="pin1" cx="245" cy="140" r="7"/><circle class="pin" id="pin2" cx="420" cy="155" r="7"/>
+   <text x="240" y="125" fill="#f7e5bd" font-size="15">أوروبا</text><text x="390" y="345" fill="#f7e5bd" font-size="15">شمال أفريقيا</text>
+  </svg>
+  <div class="presenter" aria-label="مقدم كرتوني خيالي">
+   <div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="hand"></div>
+  </div>
+  <section class="caption"><b>الراوي</b><p id="narration">بعد الحرب العالمية الأولى، تركت المعاهدات والأزمات الاقتصادية جروحًا عميقة في أوروبا. وسط هذا الاضطراب، بدأت قوى متطرفة تستغل الخوف والغضب.</p></section>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+ </main>
+ <div class="controls"><button id="prev">السابق</button><button id="play">إيقاف</button><button id="next">التالي</button></div>
+</div>
+<script>
+const scenes=[
+{tag:"الجذور",title:"عالمٌ لم يتعافَ بعد",sub:"أوروبا بين الحربين العالميتين",text:"بعد الحرب العالمية الأولى، تركت المعاهدات والأزمات الاقتصادية جروحًا عميقة في أوروبا. وسط هذا الاضطراب، بدأت قوى متطرفة تستغل الخوف والغضب.",route:"M245 140 Q330 100 420 155 T510 220",a:[245,140],b:[420,155]},
+{tag:"صعود الدكتاتورية",title:"الطريق إلى الحرب",sub:"النازية والتوسع في أوروبا",text:"في ألمانيا، استولى هتلر والحزب النازي على الحكم، وفرضوا نظامًا دكتاتوريًا قائمًا على العنصرية والقمع والتوسع العسكري. لم تكن الحرب حتمية، لكن قرارات العدوان المتتالية قرّبت العالم منها.",route:"M245 140 Q280 85 330 120 T420 155",a:[330,120],b:[420,155]},
+{tag:"١ سبتمبر ١٩٣٩",title:"اندلاع الحرب",sub:"غزو بولندا واتساع الصراع",text:"مع غزو ألمانيا لبولندا في سبتمبر ١٩٣٩، أعلنت بريطانيا وفرنسا الحرب على ألمانيا. سرعان ما تحوّل النزاع الأوروبي إلى حرب واسعة امتدت عبر قارات ومحيطات.",route:"M330 120 Q370 165 420 155 T500 220",a:[330,120],b:[420,155]},
+{tag:"جبهات متعددة",title:"حرب تمتد عبر العالم",sub:"أوروبا وشمال أفريقيا والمحيط الأطلسي",text:"اشتعلت جبهات مختلفة، ووصل القتال إلى شمال أفريقيا. أصبحت مصر ذات أهمية استراتيجية كبيرة، وشهدت المنطقة معارك حاسمة، من بينها العلمين عام ١٩٤٢.",route:"M420 155 Q470 230 390 330 T250 330",a:[420,155],b:[390,330]},
+{tag:"نقطة التحول",title:"تغيّر ميزان الحرب",sub:"ستالينغراد ونورماندي وتقدم الحلفاء",text:"أوقفت انتصارات الحلفاء وتراجع قوات المحور زخم التوسع. شكّلت ستالينغراد نقطة تحول كبرى، ثم فتح إنزال نورماندي عام ١٩٤٤ جبهة واسعة في غرب أوروبا.",route:"M390 330 Q470 260 500 220 T420 155",a:[390,330],b:[500,220]},
+{tag:"النهاية والآثار",title:"عالم جديد بعد الدمار",sub:"١٩٤٥ وبداية مرحلة مختلفة",text:"انتهت الحرب في أوروبا باستسلام ألمانيا، ثم استسلمت اليابان في سبتمبر ١٩٤٥ بعد القصف الذري لهيروشيما وناغازاكي ودخول الاتحاد السوفيتي الحرب ضدها. خلّفت الحرب خسائر إنسانية هائلة، وأعادت تشكيل النظام العالمي.",route:"M500 220 Q560 190 590 150",a:[500,220],b:[590,150]}
+];
+let index=0,playing=true,timer;
+const $=id=>document.getElementById(id);
+function render(){const s=scenes[index];$("eyebrow").textContent=s.tag;$("title").textContent=s.title;$("subtitle").textContent=s.sub;$("narration").textContent=s.text;$("route").setAttribute("d",s.route);$("pin1").setAttribute("cx",s.a[0]);$("pin1").setAttribute("cy",s.a[1]);$("pin2").setAttribute("cx",s.b[0]);$("pin2").setAttribute("cy",s.b[1]);$("count").textContent="المشهد "+(index+1)+" / "+scenes.length;$("bar").style.width=((index+1)/scenes.length*100)+"%";}
+function next(){index=(index+1)%scenes.length;render()}function prev(){index=(index-1+scenes.length)%scenes.length;render()}
+function start(){clearInterval(timer);timer=setInterval(next,8500);playing=true;$("play").textContent="إيقاف"}
+$("next").onclick=()=>{next();if(playing)start()};$("prev").onclick=()=>{prev();if(playing)start()};$("play").onclick=()=>{if(playing){clearInterval(timer);playing=false;$("play").textContent="تشغيل"}else start()};
+render();start();
+</script>
+</body></html>
