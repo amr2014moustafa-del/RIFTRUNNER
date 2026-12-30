@@ -21,7 +21,8 @@
       "index.html",
       "splash.html",
       "icon.png",
-      "icon.ico"
+      "icon.ico",
+      "expansion.js"
     ],
     "directories": {
       "output": "dist"
