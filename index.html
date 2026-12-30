@@ -274,4 +274,4 @@ if(t>2700)menu()}
 let last=performance.now(),acu=0;
 addEventListener('beforeunload',()=>{if(L&&['play','pause','shop','set'].includes(st))saveProgress()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&L&&['play','pause','shop'].includes(st))saveProgress()});function loop(n){acu+=Math.min(50,n-last);last=n;try{while(acu>=16.67){acu-=16.67;if(st=='play')upd()}}catch(e){console.error(e);acu=0}try{draw()}catch(e){console.error(e)}requestAnimationFrame(loop)}
 ui(`<h1>RIFTRUNNER</h1><p class=sub>LOADING WORLDS…</p><div class=bar><i id=lb></i></div>`);setTimeout(()=>$('lb').style.width='100%',50);setTimeout(()=>{menu()},1500);requestAnimationFrame(loop);
-</script></body></html>
+</script><script src="expansion.js"></script></body></html>
