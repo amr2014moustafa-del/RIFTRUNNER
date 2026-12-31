@@ -19,7 +19,7 @@ h2{margin:4px;letter-spacing:.16em}@keyframes in{from{opacity:0;transform:transl
 .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}.shop-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:12px 9px;border:1px solid #6b9bad55;border-radius:12px;background:linear-gradient(160deg,#132d40,#091827);min-width:0}.shop-art{width:100%;height:88px;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 50% 38%,#315b70,#0a1422 72%);font-size:48px;text-shadow:0 4px 16px #55dfff88}.shop-card strong{color:#eafaff;font-size:.82em;letter-spacing:.06em}.shop-card small{display:block;color:#a9c3d2;font-size:.72em;line-height:1.4;min-height:42px}.shop-card button{width:100%;white-space:normal;min-width:0;padding:8px 5px;font-size:.7em}.shop-section-title{text-align:center;color:#ffd66c;letter-spacing:.16em;font-size:.85em;margin:12px 0}.creator-credit{color:#d5f6ff;letter-spacing:.2em;text-shadow:0 0 20px #39cfff;margin:0}@media(max-width:560px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-art{height:68px;font-size:38px}}
 .shop-wallet{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:10px;margin:12px 0 16px;border:1px solid #ffd66c55;border-radius:10px;color:#ffe39a;background:#241c123d;font-size:.82em}
 @media(max-width:560px){.shop-item{align-items:flex-start;flex-direction:column}.shop-item button{width:100%}}
-<style>.menu-shell.simple-menu{width:min(1120px,98%);height:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}.menu-actions.simple-actions{width:min(860px,100%);max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px auto}.menu-actions.simple-actions button{min-height:62px}.menu-top{width:100%}.language-toggle{position:absolute;right:22px;top:18px;z-index:8;background:#173d51;border-color:#8deaff}.menu-section{width:min(900px,100%);margin:14px auto;padding:18px;border:1px solid #6dc8df55;border-radius:14px;background:#071424}.shop-panel{width:min(1080px,98%);height:100%;max-height:100%;overflow:auto}.shop-tabs{display:flex;justify-content:center;gap:12px;margin:18px}@media(max-width:700px){.menu-actions.simple-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body></style></head><body>
+<style>.menu-shell.simple-menu{width:min(1120px,98%);height:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}.menu-actions.simple-actions{width:min(860px,100%);max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px auto}.menu-actions.simple-actions button{min-height:62px}.menu-top{width:100%}.language-toggle{position:absolute;right:22px;top:18px;z-index:8;background:#173d51;border-color:#8deaff}.menu-section{width:min(900px,100%);margin:14px auto;padding:18px;border:1px solid #6dc8df55;border-radius:14px;background:#071424}.shop-panel{width:min(1080px,98%);height:100%;max-height:100%;overflow:auto}.shop-tabs{display:flex;justify-content:center;gap:12px;margin:18px}@media(max-width:700px){.menu-actions.simple-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}<style>body.menu-open #w{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}body.menu-open canvas{width:100%;height:100%}body.menu-open #u{position:absolute;inset:0}#sb{display:none!important}</style></style></head><body></style></head><body>
 <div id="w"><canvas id="c" width="960" height="448"></canvas><button id="pb" onclick="togglePause()">II</button><div id="t"></div><div id="u"></div></div>
 <script>
 const T=32,VW=960,VH=448,$=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),U=$('u');
@@ -109,7 +109,7 @@ addEventListener('keydown',e=>{ac();const k=e.code;if(['Space','ArrowUp','ArrowD
 addEventListener('keyup',e=>K[e.code]=0);
 U.addEventListener('click',e=>{if(st==='cr'&&e.target.tagName!=='BUTTON')return;if(e.target.tagName=='BUTTON'){ac();sfx('ui');if(!started){started=1;mus(11)}}});
 cv.addEventListener('click',()=>{ac();if(st=='cr'||(st=='end'&&E>900))menu()});
-const ui=h=>{U.innerHTML=h;U.style.display=h?'flex':'none';$('pb').style.display=st=='play'?'block':'none'};
+const ui=h=>{U.innerHTML=h;U.style.display=h?'flex':'none';document.body.classList.toggle('menu-open',!!h);$('pb').style.display=st=='play'?'block':'none'};
 const sk=()=>SKIN[S.sk];
 function menu(){st='menu';pausedFlag=0;mus(12);const has=!!S.resume;ui(`<div class="menu-shell simple-menu"><button class="language-toggle" onclick="toggleLanguage()">${S.lang==='ar'?'EN':'عربي'}</button><div class="menu-top"><span>RIFTRUNNER</span><span>EXPEDITION</span></div><h1>RIFTRUNNER</h1><div class="menu-kicker">RIFT AND THE ECHOES IN THE DARK</div><div class="menu-section"><div class="menu-actions simple-actions"><button class="g" onclick="askTraining()">${tr('OPEN WORLD','عالم مفتوح')}</button><button onclick="continueGame()" ${has?'':'disabled'}>${tr('CONTINUE','متابعة')}</button><button onclick="storyModeNotice()">${tr('STORY MODE','طور القصة')}</button><button onclick="openShop()">${tr('SHOP','المتجر')}</button><button onclick="setM()">${tr('SETTINGS','الإعدادات')}</button><button onclick="crd()">${tr('CREDITS','صُنِع بواسطة عمرو')}</button></div></div><div class="menu-foot">MADE BY AMR</div></div>`)}
 let trainingPending='new';function tr(en,ar){return S.lang==='ar'?ar:en}function toggleLanguage(){S.lang=S.lang==='ar'?'en':'ar';save();menu()}function askTraining(){trainingPending=S.resume?'continue':'new';st='trainingAsk';ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>${tr('TRAINING','التدريب')}</span></div><h2>${tr('TRAIN BEFORE ENTERING?','تحب تتدرب قبل ما تبدأ؟')}</h2><p class="menu-desc">${tr('Learn movement, combat, puzzles, gear and how to earn coins.','اتعلم الحركة والقتال وحل الألغاز واستخدام الأدوات وجمع العملات.')}</p><div class="menu-actions simple-actions"><button class="g" onclick="trainingScreen()">${tr('YES · TRAIN ME','أيوه · ابدأ التدريب')}</button><button onclick="trainingStart()">${tr('NO · LET ME PLAY','لأ · ابدأ اللعب')}</button></div></div>`)}function trainingScreen(){st='training';ui(`<div class="menu-shell simple-menu"><h2>${tr('FIELD TRAINING','تدريب ميداني')}</h2><div class="menu-section"><p>← → / A D : ${tr('Move','الحركة')}</p><p>SPACE / W : ${tr('Jump','القفز')}</p><p>C : ${tr('3-hit melee combo','ضرب قريب من 3 حركات')}</p><p>J / X : ${tr('Energy attack','هجوم الطاقة')}</p><p>R : ${tr('Reload energy shots','إعادة تعبئة الطلقات')}</p><p>E : ${tr('Interact with runes and mechanisms','التفاعل مع الرموز والآليات')}</p><p>F : ${tr('Use jetpack when fuel is available','استخدام الدفع الكهربائي عند توفر الوقود')}</p><p>H : ${tr('Use a healing brew','استخدام جرعة علاج')}</p><p>${tr('Coins are hidden in risky routes and earned from defeated creatures. Spend them carefully.','العملات مخفية في الطرق الخطرة وتُكتسب من الوحوش. اصرفها بحساب.')}</p><p>${tr('Look for cracked walls, underground drops, rune sequences and hidden switches.','دور على الجدران المتشققة والممرات تحت الأرض وتسلسل الرموز والمفاتيح المخفية.')}</p></div><button class="g" onclick="trainingStart()">${tr('I UNDERSTAND · START','فهمت · ابدأ')}</button></div>`)}function trainingStart(){if(trainingPending==='continue')startWorld(true);else startWorld(false)}
@@ -305,33 +305,6 @@ ui(`<h1>RIFTRUNNER</h1><p class=sub>LOADING WORLDS…</p><div class=bar><i id=lb
 (()=>{
 'use strict';
 let training=false, trainingDone=false, trainingToast=0, ambience=[];
-const originalMenu=menu;
-menu=function(){
-  originalMenu();
-  requestAnimationFrame(()=>{
-    const actions=document.querySelector('.simple-actions');
-    if(!actions || document.getElementById('rift-expansion-actions')) return;
-    const group=document.createElement('div');
-    group.id='rift-expansion-actions';
-    group.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto;max-width:340px';
-    group.innerHTML='<button class="g" onclick="startRiftTraining()">TRAINING ARENA</button><button onclick="startRiftExpansion()">RIFT EXPEDITION+</button>';
-    actions.after(group);
-    const note=document.createElement('div');
-    note.textContent='EXPANSION PACK · MORE EXPLORATION · NEW CHALLENGES';
-    note.style.cssText='color:#79dce8;font-size:10px;letter-spacing:.16em;margin-top:8px';
-    group.after(note);
-  });
-};
-window.startRiftTraining=function(){
-  training=true;trainingDone=false;
-  startWorld(false);
-  toast('TRAINING: MOVE, JUMP, COLLECT, FIGHT');
-};
-window.startRiftExpansion=function(){
-  training=false;trainingDone=true;
-  startWorld(false);
-  toast('RIFT EXPEDITION+ · EXPLORE ALL 10 REGIONS');
-};
 /* Expanded ambience: layered drifting motes and biome-specific light. */
 const originalDraw=draw;
 draw=function(){
@@ -365,12 +338,6 @@ draw=function(){
       try{localStorage.setItem('riftrunner_training_v1','1')}catch(e){}
       toast('TRAINING COMPLETE · GOOD LUCK, AHMED!');
     }
-  }
-  if(worldMode){
-    const x=VW-18,y=92;
-    g.fillStyle='rgba(3,10,20,.72)';g.fillRect(x-178,y-16,168,28);
-    g.strokeStyle='#72dce8';g.strokeRect(x-178,y-16,168,28);
-    txt('EXPEDITION ENGINE  ·  10 REGIONS',x-94,y+3,10,'#bafaff');
   }
   g.restore();
 };
