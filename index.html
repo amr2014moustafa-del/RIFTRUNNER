@@ -59,6 +59,15 @@ const start=offset,shift=offset*T;out.traders.push({x:(start+Math.floor(part.W*.
 for(const key of ['sp','pl','en','st','co','spr','lz'])for(const q of part[key]){const z={...q,x:q.x+shift};if(q.x0!==undefined)z.x0=q.x0+shift;if(q.x1!==undefined)z.x1=q.x1+shift;out[key].push(z)}
 const floorY=(idx)=>Math.min(11,Math.max(6,out.h[idx]??11))*T;for(const frac of [.18,.48,.78]){const ix=start+Math.floor(part.W*frac),fy=floorY(ix),top=Math.max(3*T,fy-5*T),lx=ix*T+6;out.pl.push({x:lx,y:fy-2*T,w:76,h:12,e:1,y0:top,y1:fy-2*T,_v:-.85,oy:fy-2*T,fv:0});out.pl.push({x:lx-76,y:fy-3*T,w:84,h:12,oy:fy-3*T,fv:0});out.pl.push({x:lx+74,y:Math.max(2*T,fy-4*T),w:84,h:12,oy:Math.max(2*T,fy-4*T),fv:0});out.pl.push({x:lx+18,y:top-8,w:72,h:12,oy:top-8,fv:0})}if(ri>0)out.cp.push({x:(start+3)*T,y:11*T});for(const q of part.cp.slice(1))out.cp.push({...q,x:q.x+shift});offset+=part.W;out.regions[ri].end=offset*T;prevY=part.h[part.h.length-1]??11;
 if(ri===9){out.goal={...part.goal,x:part.goal.x+shift};out.pz={...part.pz,nodes:part.pz.nodes.map(q=>({...q,x:q.x+shift}))}}}
+/* Hidden underground routes: each region has a concealed drop and a lower collectible path. */
+for(const region of out.regions){
+ const width=Math.max(1,Math.floor((region.end-region.start)/T));
+ const entry=Math.floor(region.start/T+width*.66);
+ const begin=Math.max(2,Math.min(out.h.length-9,entry));
+ for(let k=0;k<7;k++)out.h[begin+k]=13;
+ out.pl.push({x:begin*T,y:12*T,w:7*T,h:12,oy:12*T,fv:0,secret:1});
+ for(let k=0;k<5;k++)out.co.push({x:(begin+1+k)*T+16,y:11.15*T,got:0,secret:1});
+}
 out.W=out.h.length;out.cp.sort((a,b)=>a.x-b.x);return out}
 function regionAt(x){if(!L||!L.regions)return null;return L.regions.find(r=>x>=r.start&&x<r.end)||L.regions[L.regions.length-1]}
 function saveProgress(){if(!L)return;if(worldMode){S.worldState={coins:L.co.map(q=>!!q.got),enemies:L.en.map(e=>({a:e.a,hp:e.hp,x:e.x}))};const cp=L.cp[Math.max(0,Math.min(L.cp.length-1,cpi))]||{x:2*T,y:11*T};S.resume={world:1,x:cp.x,y:cp.y-28,cpi};}else S.resume={id:L.id,cpi};save()}
