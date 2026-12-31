@@ -20,7 +20,49 @@ h2{margin:4px;letter-spacing:.16em}@keyframes in{from{opacity:0;transform:transl
 .shop-wallet{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:10px;margin:12px 0 16px;border:1px solid #ffd66c55;border-radius:10px;color:#ffe39a;background:#241c123d;font-size:.82em}
 @media(max-width:560px){.shop-item{align-items:flex-start;flex-direction:column}.shop-item button{width:100%}}
 <style>.menu-shell.simple-menu{width:min(1120px,98%);height:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}.menu-actions.simple-actions{width:min(860px,100%);max-width:860px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px auto}.menu-actions.simple-actions button{min-height:62px}.menu-top{width:100%}.language-toggle{position:absolute;right:22px;top:18px;z-index:8;background:#173d51;border-color:#8deaff}.menu-section{width:min(900px,100%);margin:14px auto;padding:18px;border:1px solid #6dc8df55;border-radius:14px;background:#071424}.shop-panel{width:min(1080px,98%);height:100%;max-height:100%;overflow:auto}.shop-tabs{display:flex;justify-content:center;gap:12px;margin:18px}@media(max-width:700px){.menu-actions.simple-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}body.menu-open #w{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}body.menu-open canvas{width:100%;height:100%}body.menu-open #u{position:absolute;inset:0}#sb{display:none!important}</style></head><body></style></head><body>
-<div id="w"><canvas id="c" width="960" height="448"></canvas><button id="pb" onclick="togglePause()">II</button><div id="t"></div><div id="u"></div></div>
+<style>
+/* Classic compact title screen: no black full-screen panel or stretched menu. */
+body{background:radial-gradient(ellipse at 50% 35%,#263b50 0%,#111d2b 55%,#0a111c 100%);color:#f2f6ff}
+body.menu-open #w{width:min(100vw,calc(100vh*960/448));height:auto;max-width:100vw;aspect-ratio:960/448}
+body.menu-open canvas{width:100%;height:100%}
+body.menu-open #u{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,29,.18),rgba(8,17,29,.35));padding:14px;overflow-y:auto;scrollbar-width:none}
+body.menu-open #u::-webkit-scrollbar,.menu-shell::-webkit-scrollbar,.shop-panel::-webkit-scrollbar{display:none}
+.menu-shell.simple-menu{width:min(620px,94%);height:auto;max-height:96%;display:block;overflow-y:auto;padding:clamp(22px,4vw,42px);border:1px solid #8ab6d277;border-radius:18px;background:linear-gradient(150deg,rgba(20,38,55,.94),rgba(10,20,32,.95));box-shadow:0 16px 48px rgba(0,0,0,.24);backdrop-filter:blur(5px)}
+.menu-shell.simple-menu h1{margin:14px 0 4px;font-size:clamp(38px,6vw,66px)}
+.menu-shell.simple-menu .menu-kicker{margin:8px 0 16px;color:#b4d7ed}
+.menu-shell.simple-menu .menu-desc{margin:10px auto 18px;color:#d5e4ef}
+.menu-shell.simple-menu .menu-section{width:100%;margin:12px auto;padding:0;border:0;background:transparent}
+.menu-actions.simple-actions{width:min(340px,100%);max-width:340px;display:flex;flex-direction:column;gap:9px;margin:18px auto 10px}
+.menu-actions.simple-actions button{min-height:44px;border-radius:8px!important}
+.menu-actions.simple-actions button.small-action{min-height:38px}
+.menu-top{width:100%;font-size:.7em}
+.menu-foot{margin-top:12px;color:#b0c6d8}
+.shop-panel{width:min(900px,96%);height:auto;max-height:96%;border-radius:16px;background:linear-gradient(150deg,#172c40f5,#0d1a29f5);overflow-y:auto;scrollbar-width:none}
+.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.character-card{min-height:230px;justify-content:space-between}
+.character-preview{position:relative;width:100%;height:120px;display:block;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 50% 40%,#3c5267,#111e2b 72%)}
+.character-preview i{position:absolute;display:block}
+.hero-shadow{width:48px;height:8px;border-radius:50%;background:#0008;left:calc(50% - 24px);bottom:9px}
+.hero-leg{width:12px;height:34px;background:var(--pants);bottom:13px;border-radius:5px 5px 3px 3px}
+.hero-leg.left{left:calc(50% - 13px);transform:rotate(4deg)}
+.hero-leg.right{left:calc(50% + 1px);transform:rotate(-4deg)}
+.hero-body{width:34px;height:39px;left:calc(50% - 17px);bottom:43px;background:var(--coat);border-radius:10px 10px 6px 6px;border:2px solid #ffffff44}
+.hero-arm{width:10px;height:30px;bottom:48px;background:var(--coat);border-radius:7px}
+.hero-arm.left{left:calc(50% - 25px);transform:rotate(14deg)}
+.hero-arm.right{left:calc(50% + 15px);transform:rotate(-14deg)}
+.hero-head{width:24px;height:25px;left:calc(50% - 12px);bottom:79px;background:var(--skin);border-radius:9px 9px 8px 8px;border:2px solid #ffffff55}
+.hero-hair{width:26px;height:10px;left:calc(50% - 13px);bottom:96px;background:var(--hair);border-radius:9px 9px 3px 3px}
+.hero-mark{width:17px;height:5px;left:calc(50% - 8px);bottom:88px;background:var(--accent);border-radius:4px;box-shadow:0 0 9px var(--accent)}
+.character-card strong{font-size:.9em;letter-spacing:.12em}
+.character-card small{min-height:28px}
+.character-card button{margin-top:4px}
+.riddle-list{width:min(720px,100%);margin:14px auto;text-align:left;display:flex;flex-direction:column;gap:8px}
+.riddle-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;border:1px solid #8cb6d455;border-radius:10px;background:#152b40}
+.riddle-row b{color:#ffe08a;letter-spacing:.06em}
+.riddle-row span{color:#d6e4ef;font-size:.85em}
+.riddle-row em{grid-column:2;grid-row:1/3;align-self:center;color:#8ff;font-style:normal;font-size:.78em}
+@media(max-width:620px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.character-card{min-height:210px}.character-preview{height:100px}}
+</style><div id="w"><canvas id="c" width="960" height="448"></canvas><button id="pb" onclick="togglePause()">II</button><div id="t"></div><div id="u"></div></div>
 <script>
 const T=32,VW=960,VH=448,$=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),U=$('u');
 const WN=['Verdant Run','Gearwork Gorge','Misty Cliffs','Bounce Bayou','Crystal Caverns','Crumble Ruins','Gale Heights','Laser Labyrinth','Umbra Depths','Rift Citadel'];
@@ -29,6 +71,10 @@ const TH=[['#4aa8ff','#c8f0ff','#5fd35f','#6b4a2f','#3b9a5a','#fff7a0'],['#8a6a3
 const FE=[[],['mv'],['mv','cr'],['sp'],['lg'],['cr'],['wind'],['las'],['dark'],['mv','sp','cr','las','ice','wind']];
 const PAT=[['c'],['c','j'],['s','c'],['j','r'],['s','r'],['c','s','j'],['r','j','s'],['s','s','c','j'],['r','c','s','j'],['c','j','s','r']];
 const SKIN=['#4ad6ff','#ff6a8a','#8aff6a','#ffd84a','#c27cff','#ffffff'],SKN=[0,10,30,60,100,150];
+const HEROES=[{name:'AHMED',price:0,coat:'#197bd0',pants:'#14243a',accent:'#42c9ff',hair:'#123f79',skin:'#efbd96',type:'runner'},{name:'NOVA',price:250,coat:'#b83280',pants:'#29213e',accent:'#ff8bc8',hair:'#27162f',skin:'#d99b78',type:'scout'},{name:'VANGUARD',price:500,coat:'#d18a28',pants:'#342b20',accent:'#ffe18a',hair:'#54331d',skin:'#d5a17a',type:'guard'},{name:'FROST',price:850,coat:'#d8e8f5',pants:'#334a67',accent:'#6bdfff',hair:'#a9c6df',skin:'#efc6a5',type:'ice'},{name:'SHADE',price:1300,coat:'#5b4b91',pants:'#17162c',accent:'#c5a3ff',hair:'#171327',skin:'#c98f72',type:'shadow'},{name:'EMBER',price:1900,coat:'#b74730',pants:'#332027',accent:'#ffb04c',hair:'#4a211d',skin:'#e0a47d',type:'ember'}];
+function heroOwned(i){return (S.ownedHeroes||[0]).includes(i)}
+function buyHero(i){const h=HEROES[i];if(!h)return;if(heroOwned(i)){S.hero=i;save();openShop('characters');return}if(S.cash<h.price){toast('NOT ENOUGH COINS');return}S.cash-=h.price;S.ownedHeroes.push(i);S.hero=i;save();openShop('characters');toast(h.name+' UNLOCKED!')}
+function heroPreview(i){const h=HEROES[i];return `<div class="character-preview" style="--coat:${h.coat};--pants:${h.pants};--accent:${h.accent};--hair:${h.hair};--skin:${h.skin}"><i class="hero-shadow"></i><i class="hero-leg left"></i><i class="hero-leg right"></i><i class="hero-body"></i><i class="hero-arm left"></i><i class="hero-arm right"></i><i class="hero-head"></i><i class="hero-hair"></i><i class="hero-mark"></i></div>`}
 //GEN
 function R(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mk(id){const w=id/11|0,l=id%11,r=R(id*7919+5),d=w*10+Math.min(l,9),f=FE[w],bn=l==10,hard=d/100,difficulty=DIFF(),
@@ -69,15 +115,31 @@ for(const region of out.regions){
  for(let k=0;k<5;k++)out.co.push({x:(begin+1+k)*T+16,y:11.15*T,got:0,secret:1});
 }
 out.W=out.h.length;out.cp.sort((a,b)=>a.x-b.x);return out}
+function addSecretRoutes(){
+ L.secrets=[];if(!L.regions)return;
+ L.regions.forEach((r,i)=>{const x=Math.floor((r.start+(r.end-r.start)*.72)/T)*T;const col=Math.min(L.h.length-1,Math.floor(x/T));const floor=(L.h[col]&&L.h[col]<99?L.h[col]:11)*T;
+ L.secrets.push({x:x+10,y:floor-42,region:i,opened:false});
+ });
+}
+function revealSecret(q){if(q.opened)return;q.opened=true;S.puzzlesFound=(S.puzzlesFound||0)+1;S.cash+=35;const base=Math.floor(q.x/T);L.pl.push({x:q.x-18,y:q.y+35,w:5*T,h:12,secret:1,oy:q.y+35,fv:0});for(let i=0;i<5;i++)L.co.push({x:(base+i)*T+16,y:q.y+78,got:0,secret:1});save();sfx('secret');burst(q.x,q.y,'#8ff',26);toast('SECRET PASSAGE FOUND · +35 COINS');}
+function startPuzzleVault(){
+ startWorld(false);L.en=[];L.sp=[];L.spr=[];L.lz=[];L.traders=[];L.secrets=[];
+ const seqs=[[2,0,1],[1,2,0],[0,2,1],[2,1,0],[1,0,2]];
+ L.vaultPuzzles=seqs.map((seq,i)=>{const r=L.regions[i*2]||L.regions[i];const x=(r.start+r.end)/2;const ix=Math.max(0,Math.min(L.h.length-1,Math.floor(x/T)));const floor=(L.h[ix]&&L.h[ix]<99?L.h[ix]:11)*T;return {name:['THE ROOT CODE','THE CLOCKWORK SEAL','THE FROST MEMORY','THE MIRROR RIDDLE','THE LAST ECHO'][i],clue:['The smallest light comes first.','Follow the order of the turning gears.','The middle mark is not the final answer.','The last reflection points to the beginning.','Listen for the echo that starts the sequence.'][i],seq,step:0,solved:false,nodes:[0,1,2].map(v=>({v,x:x-34+v*34,y:floor-48,lit:false}))}});
+ L.pz={solved:false};L.vaultMode=true;L.goal={x:L.W*T-220,y:8*T,w:36,h:3*T};toast('PUZZLE VAULT · FIND FIVE HIDDEN SEALS');}
+function puzzleList(){
+ if(!L||!L.vaultMode)return;const done=L.vaultPuzzles.filter(q=>q.solved).length;st='puzzleList';
+ ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>FIELD JOURNAL</span></div><h2>THE FIVE RIDDLES</h2><p class="menu-desc">Find each hidden rune chamber. Read its clue, discover the three marks and activate them in the right order.</p><div class="riddle-list">${L.vaultPuzzles.map((q,i)=>`<div class="riddle-row"><b>${String(i+1).padStart(2,'0')} · ${q.name}</b><span>${q.clue}</span><em>${q.solved?'SOLVED':q.step+'/3 MARKS'}</em></div>`).join('')}</div><p class="menu-foot">${done}/5 SEALS OPENED</p><button class="g" onclick="st='play';ui('')">RETURN TO EXPLORATION</button></div>`);
+}
 function regionAt(x){if(!L||!L.regions)return null;return L.regions.find(r=>x>=r.start&&x<r.end)||L.regions[L.regions.length-1]}
 function saveProgress(){if(!L)return;if(worldMode){S.worldState={coins:L.co.map(q=>!!q.got),enemies:L.en.map(e=>({a:e.a,hp:e.hp,x:e.x}))};const cp=L.cp[Math.max(0,Math.min(L.cp.length-1,cpi))]||{x:2*T,y:11*T};S.resume={world:1,x:cp.x,y:cp.y-28,cpi};}else S.resume={id:L.id,cpi};save()}
-function startWorld(resume=false){enterGameFullscreen();const old=resume?S.resume:null;worldMode=1;L=mkWorld();L.w=0;L.f=FE[0];cpi=0;p={x:2*T,y:11*T-28,w:20,h:28,vx:0,vy:0,on:0,face:1,rid:null,sq:1};
+function startWorld(resume=false){enterGameFullscreen();const old=resume?S.resume:null;worldMode=1;L=mkWorld();L.w=0;addSecretRoutes();L.f=FE[0];cpi=0;p={x:2*T,y:11*T-28,w:20,h:28,vx:0,vy:0,on:0,face:1,rid:null,sq:1};
 if(resume&&S.worldState){const ws=S.worldState;L.co.forEach((q,i)=>{q.got=!!ws.coins?.[i]});L.en.forEach((e,i)=>{const v=ws.enemies?.[i];if(v){e.a=v.a;e.hp=v.hp;e.x=v.x}})}if(!resume){S.worldCycleElapsed=0;S.worldState=null}if(old&&Number.isFinite(old.x)){p.x=Math.max(0,Math.min(L.W*T-p.w,old.x));p.y=Number.isFinite(old.y)?old.y:11*T-28;cpi=Math.max(0,Math.min(L.cp.length-1,old.cpi||0))}
 S.resume={world:1,x:p.x,y:p.y,cpi};save();cam=Math.max(0,p.x-VW/2+60);time=0;coins=0;stars=0;kills=0;dead=0;inv=0;dthL=0;ps=[];pr=[];shots=[];shotClock=0;if(!S.first30Given){S.ammoReserve=Math.max(30,S.ammoReserve||0);S.first30Given=1;save()}ammo=Math.max(0,Math.min(6,Number(S.magAmmo??6)));reloadTicks=0;interact=0;hp=2+Math.min(4,S.up.hp||0);fd=1;card=150;pausedFlag=0;st='play';ui('');mus(0)}
 
 //ENDGEN
-const DS={lang:'en',b:{},s:{},c:0,d:0,j:0,t:0,k:0,a:{},v:{m:.6,s:.8,x:0},last:0,done:0,sk:0,u:0,w:0,diff:0,resume:null,cash:0,weapon:0,brews:0,fuel:0,ammoReserve:0,ammoGranted:0,ammoSetup:0,magAmmo:6,mood:'night',worldCycleElapsed:0,up:{hp:0,damage:0,rate:0,speed:0,jet:0}};
-let activeSlot=0,pendingRegion=0,pendingMode='new';let S=JSON.parse(JSON.stringify(DS));try{const slot0=localStorage.getItem('riftrunner_slot_0');const legacy=localStorage.getItem('riftrunner');const fresh=localStorage.getItem('riftrunner_v2_slot_0');const q=JSON.parse(fresh||'null');if(q)S=Object.assign(S,q)}catch(e){}if(!S._diffFixed){S.diff=1;S._diffFixed=1}if(!S.ammoGranted){S.ammoReserve=Math.max(S.ammoReserve||0,6);S.ammoGranted=1}if(!S.ammoSetup){S.ammoReserve=Math.max(S.ammoReserve||0,30);S.magAmmo=6;S.ammoSetup=1}
+const DS={lang:'en',b:{},s:{},c:0,d:0,j:0,t:0,k:0,a:{},v:{m:.6,s:.8,x:0},last:0,done:0,sk:0,hero:0,ownedHeroes:[0],puzzlesFound:0,u:0,w:0,diff:0,resume:null,cash:0,weapon:0,brews:0,fuel:0,ammoReserve:0,ammoGranted:0,ammoSetup:0,magAmmo:6,mood:'night',worldCycleElapsed:0,up:{hp:0,damage:0,rate:0,speed:0,jet:0}};
+let activeSlot=0,pendingRegion=0,pendingMode='new';let S=JSON.parse(JSON.stringify(DS));try{const slot0=localStorage.getItem('riftrunner_slot_0');const legacy=localStorage.getItem('riftrunner');const fresh=localStorage.getItem('riftrunner_v2_slot_0');const q=JSON.parse(fresh||'null');if(q)S=Object.assign(S,q)}catch(e){}if(!Array.isArray(S.ownedHeroes))S.ownedHeroes=[0];if(!S.ownedHeroes.includes(0))S.ownedHeroes.unshift(0);if(!Number.isInteger(S.hero))S.hero=0;if(!S._diffFixed){S.diff=1;S._diffFixed=1}if(!S.ammoGranted){S.ammoReserve=Math.max(S.ammoReserve||0,6);S.ammoGranted=1}if(!S.ammoSetup){S.ammoReserve=Math.max(S.ammoReserve||0,30);S.magAmmo=6;S.ammoSetup=1}
 let saveFlash=0;const save=()=>{try{S._savedAt=Date.now();localStorage.setItem('riftrunner_v2_slot_'+activeSlot,JSON.stringify(S));saveFlash=90;return true}catch(e){console.warn('Save failed',e);return false}};
 const DIFF=()=>Math.max(0,Math.min(3,Number(S.diff??1)));
 function setDiff(d){S.diff=Math.max(0,Math.min(3,Number(d)||0));save();menu()}function difficultyMenu(){st='difficulty';const names=['VERY EASY','EASY','NORMAL','HARD'];let h='<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>DIFFICULTY</span></div><h2>CHOOSE DIFFICULTY</h2><p class="menu-desc">Very Easy has regular platform stages with no monsters or boss fights.</p><div class="menu-actions">';names.forEach((n,i)=>h+='<button class="'+(DIFF()===i?'g':'')+'" onclick="setDiff('+i+')">'+n+(DIFF()===i?' · SELECTED':'')+'</button>');ui(h+'</div><button onclick="menu()">BACK</button></div>')}
@@ -100,19 +162,19 @@ if(s.pad){if(st==0)[0,3,7].forEach(i=>tone(mf(n(cd+i)-12),t,sd*32,'sine',.075,MG
 if(st%4==0)tone(130,t,.14,'sine',.8,MG,40);if(st%8==4)tone(260,t,.09,'sawtooth',.18,MG,90);if(st%2)tone(7000,t,.03,'square',.04,MG);
 if(st%2==0){tone(mf(n(cd)-12),t,sd*1.8,s.bw,.32,MG);tone(mf(n(cd+[0,2,4,7,4,2,5,3][((st>>1)+bar)&7]+7)),t,sd*1.6,s.lw,s.boss?.16:.12,MG)}}
 function sfx(k){if(!AC||AC.state!='running')return;const t=AC.currentTime,o=(f,d,ty,v,sl,dl)=>tone(f,t+(dl||0),d,ty,v,SGN,sl);
-({jump:()=>o(300,.16,'square',.25,640),coin:()=>{o(988,.08,'square',.2);o(1319,.14,'square',.2,0,.07)},star:()=>[523,659,784,1047].forEach((f,i)=>o(f,.2,'triangle',.4,0,i*.07)),hurt:()=>o(400,.4,'sawtooth',.4,60),stomp:()=>o(200,.12,'square',.4,80),spring:()=>o(200,.3,'sine',.5,900),win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>o(f,.3,'square',.22,0,i*.09)),ui:()=>o(700,.07,'triangle',.3,900),boss:()=>{o(120,.4,'sawtooth',.5,40)},ach:()=>[784,988,1175].forEach((f,i)=>o(f,.25,'triangle',.4,0,i*.1)),lose:()=>[400,330,260,200].forEach((f,i)=>o(f,.2,'sawtooth',.3,0,i*.1)),shot:()=>o(900,.1,'square',.15,300)})[k]?.()}
+({jump:()=>o(300,.16,'square',.25,640),secret:()=>{o(240,.12,'triangle',.25,700);o(660,.2,'sine',.3,1200,.08);o(990,.28,'triangle',.22,1600,.16)},riddle:()=>{o(420,.1,'sine',.2,240);o(620,.13,'triangle',.25,540,.08)},coin:()=>{o(988,.08,'square',.2);o(1319,.14,'square',.2,0,.07)},star:()=>[523,659,784,1047].forEach((f,i)=>o(f,.2,'triangle',.4,0,i*.07)),hurt:()=>o(400,.4,'sawtooth',.4,60),stomp:()=>o(200,.12,'square',.4,80),spring:()=>o(200,.3,'sine',.5,900),win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>o(f,.3,'square',.22,0,i*.09)),ui:()=>o(700,.07,'triangle',.3,900),boss:()=>{o(120,.4,'sawtooth',.5,40)},ach:()=>[784,988,1175].forEach((f,i)=>o(f,.25,'triangle',.4,0,i*.1)),lose:()=>[400,330,260,200].forEach((f,i)=>o(f,.2,'sawtooth',.3,0,i*.1)),shot:()=>o(900,.1,'square',.15,300)})[k]?.()}
 function mus(s){song=s;step=0;nextT=AC?AC.currentTime+.1:0}
 // STATE
 let st='load',L=null,p,cam=0,time=0,coins=0,stars=0,kills=0,dead=0,inv=0,fd=1,card=0,tk=0,E=0,jp=0,coy=0,gpj=0,gps=0,ps=[],pr=[],dthL=0,menuW=0,hp=3,cpi=0,msg=0,worldMode=0,jetTicks=0,meleeTicks=0,meleeCooldown=0,comboStep=0,comboAge=0;
 const K={};
-addEventListener('keydown',e=>{ac();const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(!K[k]&&['Space','ArrowUp','KeyW','KeyZ'].includes(k))jp=6;if(!K[k]&&k==='KeyE')interact=1;K[k]=1;if(k==='KeyR')reloadSpell();if(k=='KeyJ'||k=='KeyX')castSpell();if(k==='KeyC')melee();if(k=='KeyH'&&st=='play')useBrew();if(k=='KeyF'&&st=='play')activateJet();if(k=='Escape'||k=='KeyP'){if(st=='shop')closeShop();else if(st=='end'&&E>300)menu();else togglePause()}});
+addEventListener('keydown',e=>{ac();const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(!K[k]&&['Space','ArrowUp','KeyW','KeyZ'].includes(k))jp=6;if(!K[k]&&k==='KeyE')interact=1;K[k]=1;if(k==='KeyR')reloadSpell();if(k==='KeyL'&&st==='play'&&L&&L.vaultMode){puzzleList();return}if(k=='KeyJ'||k=='KeyX')castSpell();if(k==='KeyC')melee();if(k=='KeyH'&&st=='play')useBrew();if(k=='KeyF'&&st=='play')activateJet();if(k=='Escape'||k=='KeyP'){if(st=='shop')closeShop();else if(st=='end'&&E>300)menu();else togglePause()}});
 addEventListener('keyup',e=>K[e.code]=0);
 U.addEventListener('click',e=>{if(st==='cr'&&e.target.tagName!=='BUTTON')return;if(e.target.tagName=='BUTTON'){ac();sfx('ui');if(!started){started=1;mus(11)}}});
 cv.addEventListener('click',()=>{ac();if(st=='cr'||(st=='end'&&E>900))menu()});
 const ui=h=>{U.innerHTML=h;U.style.display=h?'flex':'none';document.body.classList.toggle('menu-open',!!h);$('pb').style.display=st=='play'?'block':'none'};
 const sk=()=>SKIN[S.sk];
-function menu(){st='menu';pausedFlag=0;mus(12);const has=!!S.resume;ui(`<div class="menu-shell simple-menu"><button class="language-toggle" onclick="toggleLanguage()">${S.lang==='ar'?'EN':'عربي'}</button><div class="menu-top"><span>RIFTRUNNER</span><span>EXPEDITION</span></div><h1>RIFTRUNNER</h1><div class="menu-kicker">RIFT AND THE ECHOES IN THE DARK</div><div class="menu-section"><div class="menu-actions simple-actions"><button class="g" onclick="askTraining()">${tr('OPEN WORLD','عالم مفتوح')}</button><button onclick="continueGame()" ${has?'':'disabled'}>${tr('CONTINUE','متابعة')}</button><button onclick="storyModeNotice()">${tr('STORY MODE','طور القصة')}</button><button onclick="openShop()">${tr('SHOP','المتجر')}</button><button onclick="setM()">${tr('SETTINGS','الإعدادات')}</button><button onclick="crd()">${tr('CREDITS','صُنِع بواسطة عمرو')}</button></div></div><div class="menu-foot">MADE BY AMR</div></div>`)}
-let trainingPending='new';function tr(en,ar){return S.lang==='ar'?ar:en}function toggleLanguage(){S.lang=S.lang==='ar'?'en':'ar';save();menu()}function askTraining(){trainingPending=S.resume?'continue':'new';st='trainingAsk';ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>${tr('TRAINING','التدريب')}</span></div><h2>${tr('TRAIN BEFORE ENTERING?','تحب تتدرب قبل ما تبدأ؟')}</h2><p class="menu-desc">${tr('Learn movement, combat, puzzles, gear and how to earn coins.','اتعلم الحركة والقتال وحل الألغاز واستخدام الأدوات وجمع العملات.')}</p><div class="menu-actions simple-actions"><button class="g" onclick="trainingScreen()">${tr('YES · TRAIN ME','أيوه · ابدأ التدريب')}</button><button onclick="trainingStart()">${tr('NO · LET ME PLAY','لأ · ابدأ اللعب')}</button></div></div>`)}function trainingScreen(){st='training';ui(`<div class="menu-shell simple-menu"><h2>${tr('FIELD TRAINING','تدريب ميداني')}</h2><div class="menu-section"><p>← → / A D : ${tr('Move','الحركة')}</p><p>SPACE / W : ${tr('Jump','القفز')}</p><p>C : ${tr('3-hit melee combo','ضرب قريب من 3 حركات')}</p><p>J / X : ${tr('Energy attack','هجوم الطاقة')}</p><p>R : ${tr('Reload energy shots','إعادة تعبئة الطلقات')}</p><p>E : ${tr('Interact with runes and mechanisms','التفاعل مع الرموز والآليات')}</p><p>F : ${tr('Use jetpack when fuel is available','استخدام الدفع الكهربائي عند توفر الوقود')}</p><p>H : ${tr('Use a healing brew','استخدام جرعة علاج')}</p><p>${tr('Coins are hidden in risky routes and earned from defeated creatures. Spend them carefully.','العملات مخفية في الطرق الخطرة وتُكتسب من الوحوش. اصرفها بحساب.')}</p><p>${tr('Look for cracked walls, underground drops, rune sequences and hidden switches.','دور على الجدران المتشققة والممرات تحت الأرض وتسلسل الرموز والمفاتيح المخفية.')}</p></div><button class="g" onclick="trainingStart()">${tr('I UNDERSTAND · START','فهمت · ابدأ')}</button></div>`)}function trainingStart(){if(trainingPending==='continue')startWorld(true);else startWorld(false)}
+function menu(){st='menu';pausedFlag=0;mus(12);const has=!!S.resume;ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>MAIN MENU</span></div><h1>RIFTRUNNER</h1><div class="menu-kicker">AN ECHO IN THE DARK</div><p class="menu-desc">Explore forgotten places. Find what the world tried to hide.</p><div class="menu-actions simple-actions"><button class="g" onclick="askTraining()">OPEN WORLD</button><button onclick="continueGame()" ${has?'':'disabled'}>CONTINUE</button><button onclick="startPuzzleVault()">PUZZLE VAULT</button><button onclick="storyModeNotice()">STORY MODE</button><button onclick="openShop()">CHARACTER SHOP</button><button onclick="setM()">SETTINGS</button><button onclick="crd()">CREDITS</button></div><div class="menu-foot">MADE BY AMR</div></div>`)}
+let trainingPending='new';function tr(en,ar){return en}function askTraining(){trainingPending=S.resume?'continue':'new';st='trainingAsk';ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>${tr('TRAINING','التدريب')}</span></div><h2>${tr('TRAIN BEFORE ENTERING?','تحب تتدرب قبل ما تبدأ؟')}</h2><p class="menu-desc">${tr('Learn movement, combat, puzzles, gear and how to earn coins.','اتعلم الحركة والقتال وحل الألغاز واستخدام الأدوات وجمع العملات.')}</p><div class="menu-actions simple-actions"><button class="g" onclick="trainingScreen()">${tr('YES · TRAIN ME','أيوه · ابدأ التدريب')}</button><button onclick="trainingStart()">${tr('NO · LET ME PLAY','لأ · ابدأ اللعب')}</button></div></div>`)}function trainingScreen(){st='training';ui(`<div class="menu-shell simple-menu"><h2>${tr('FIELD TRAINING','تدريب ميداني')}</h2><div class="menu-section"><p>← → / A D : ${tr('Move','الحركة')}</p><p>SPACE / W : ${tr('Jump','القفز')}</p><p>C : ${tr('3-hit melee combo','ضرب قريب من 3 حركات')}</p><p>J / X : ${tr('Energy attack','هجوم الطاقة')}</p><p>R : ${tr('Reload energy shots','إعادة تعبئة الطلقات')}</p><p>E : ${tr('Interact with runes and mechanisms','التفاعل مع الرموز والآليات')}</p><p>F : ${tr('Use jetpack when fuel is available','استخدام الدفع الكهربائي عند توفر الوقود')}</p><p>H : ${tr('Use a healing brew','استخدام جرعة علاج')}</p><p>${tr('Coins are hidden in risky routes and earned from defeated creatures. Spend them carefully.','العملات مخفية في الطرق الخطرة وتُكتسب من الوحوش. اصرفها بحساب.')}</p><p>${tr('Look for cracked walls, underground drops, rune sequences and hidden switches.','دور على الجدران المتشققة والممرات تحت الأرض وتسلسل الرموز والمفاتيح المخفية.')}</p></div><button class="g" onclick="trainingStart()">${tr('I UNDERSTAND · START','فهمت · ابدأ')}</button></div>`)}function trainingStart(){if(trainingPending==='continue')startWorld(true);else startWorld(false)}
 function storyModeNotice(){st='storylocked';ui(`<div class="menu-shell simple-menu"><div class="menu-top"><span>RIFTRUNNER</span><span>STORY MODE</span></div><h2>COMING SOON</h2><p class="menu-desc">عذراً! طور القصة ما زال تحت التطوير. هتقدر تلعبه في تحديث قادم.</p><div class="menu-actions simple-actions"><button class="g" onclick="menu()">BACK TO MENU</button></div></div>`)}
 function enterGameFullscreen(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}function newG(){playNew()}
 function playNew(){const chosen=DIFF();activeSlot=0;S=JSON.parse(JSON.stringify(DS));S.diff=chosen;S.ammoReserve=30;S.magAmmo=6;S.ammoSetup=1;S.resume=null;save();demoNotice('new')}
@@ -157,13 +219,13 @@ function openShop(tab='home'){
  if(worldMode&&shopReturn==='play')saveProgress();
  let h=`<div class="shop-panel"><div class="shop-title">RIFT MARKET</div><p class="shop-sub">${tr('CHOOSE A DEPARTMENT','اختار قسم من المتجر')}</p><div class="shop-wallet"><span>◈ ${tr('COINS','عملات')}: <b>${S.cash}</b></span><span>⚡ ${tr('VOLT CELLS','خلايا الطاقة')}: <b>${S.fuel||0}</b></span><span>▣ ${tr('AMMO','ذخيرة')}: <b>${S.ammoReserve||0}</b></span></div>`;
  if(tab==='home'){
-  h+=`<div class="shop-tabs"><button class="g" onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><button onclick="closeShop()">${tr('BACK','رجوع')}</button></div>`;
- }else if(tab==='skins'){
-  h+=`<div class="shop-tabs"><button onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><div class="shop-section-title">${tr('CHARACTER SKINS','سكنات الشخصية')}</div><div class="shop-grid">`;
-  SKIN.forEach((c,i)=>{const unlocked=tst()>=SKN[i];h+=`<div class="shop-card"><div class="shop-art" style="color:${c}">◉</div><strong>${tr('RIFT SKIN','سكن ريفت')} ${i+1}</strong><small>${unlocked?tr('Unlocked','مفتوح'):tr('Earn stars in classic stages','اجمع نجوم في المراحل')}</small><button ${unlocked?'':'disabled'} onclick="S.sk=${i};save();openShop('skins')">${S.sk===i?tr('EQUIPPED','مُجهز'):tr('EQUIP','استخدم')}</button></div>`});
+  h+=`<div class="shop-tabs"><button class="g" onclick="openShop('characters')">CHARACTERS</button><button onclick="openShop('gear')">GEAR & UPGRADES</button></div><button onclick="closeShop()">BACK</button></div>`;
+ }else if(tab==='characters'||tab==='skins'){
+  h+=`<div class="shop-tabs"><button class="g" onclick="openShop('characters')">CHARACTERS</button><button onclick="openShop('gear')">GEAR & UPGRADES</button></div><div class="shop-section-title">CHOOSE YOUR CHARACTER</div><div class="shop-grid character-grid">`;
+  HEROES.forEach((hero,i)=>{const owned=heroOwned(i),selected=(S.hero||0)===i;h+=`<div class="shop-card character-card">${heroPreview(i)}<strong>${hero.name}</strong><small>${owned?(selected?'CURRENTLY EQUIPPED':'UNLOCKED'):'PRICE · '+hero.price+' COINS'}</small><button class="${selected?'g':''}" ${selected?'disabled':''} onclick="buyHero(${i})">${selected?'EQUIPPED':owned?'SELECT':'BUY · '+hero.price+' COINS'}</button></div>`});
   h+=`</div>`;
  }else{
-  h+=`<div class="shop-tabs"><button onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><div class="shop-section-title">${tr('TOOLS & WEAPONS','الأدوات والأسلحة')}</div><div class="shop-grid">`;
+  h+=`<div class="shop-tabs"><button onclick="openShop('characters')">CHARACTERS</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><div class="shop-section-title">${tr('TOOLS & WEAPONS','الأدوات والأسلحة')}</div><div class="shop-grid">`;
   h+=shopTile('⚡','VOLT CELL','Jetpack power for five seconds.','buyFuel()','BUY · 110 COINS');
   h+=shopTile('🎯','AMMO PACK','Six extra shots for your equipped weapon.','buyAmmo()','BUY · 90 COINS');
   h+=shopTile('❤️','VITAL BREW','Restore one heart during a stage.','buyBrew()','BUY · 140 COINS');
@@ -174,7 +236,7 @@ function openShop(tab='home'){
   upgradeInfo.forEach(([n,k,c,d])=>{const lv=S.up[k]||0,cost=({hp:220,damage:280,rate:240,speed:190,jet:320}[k])+lv*170;h+=shopTile(k==='hp'?'💗':k==='damage'?'💥':k==='rate'?'🔋':k==='jet'?'⚡':'👟',n+' · LV '+lv,d,'buyUpgrade(\''+k+'\','+cost+')','UPGRADE · '+cost+' COINS',false,lv>=5)});
   h+=`</div>`;
  }
- h+=`<button class="g" style="display:block;width:100%;margin-top:16px" onclick="openShop()">${tr('SHOP HOME','الرئيسية')}</button><button style="display:block;width:100%;margin-top:8px" onclick="closeShop()">${tr('LEAVE SHOP','خروج')}</button></div>`;
+ h+=`<button class="g" style="display:block;width:100%;margin-top:16px" onclick="openShop()">SHOP HOME</button><button style="display:block;width:100%;margin-top:8px" onclick="closeShop()">${tr('LEAVE SHOP','خروج')}</button></div>`;
  ui(h);
 }
 function buyAmmo(){if(S.cash<90){toast('Not enough coins');return}if((S.ammoReserve||0)>=60){toast('Ammo reserve full');return}S.cash-=90;S.ammoReserve=Math.min(60,(S.ammoReserve||0)+6);save();openShop();toast('6 energy shots purchased')}
@@ -206,7 +268,7 @@ if(p.vy>=0){const cy=Math.floor((p.y+p.h)/T),c0=Math.floor(p.x/T),c1=Math.floor(
 if(p.sq>1)p.sq-=.03;if(p.y>VH+80){die();return}
 for(const s of L.spr)if(p.vy>=0&&ov(p,s)){p.vy=-17;p.jmp=0;sfx('spring');burst(s.x+16,s.y,'#ff5',8)}
 const hb={x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-4};
-if(interact){interact=0;const trader=worldMode&&L.traders&&L.traders.find(q=>Math.abs(q.x-(p.x+10))<58&&Math.abs(q.y-(p.y+14))<70);if(trader){openShop();return}if(L.pz&&!L.pz.solved){const n=L.pz.nodes.find(q=>!q.lit&&Math.abs(q.x-p.x-10)<42&&Math.abs(q.y-p.y-14)<42);if(n){if(n.v===L.pz.seq[L.pz.step]){n.lit=true;L.pz.step++;sfx('coin');burst(n.x,n.y,'#8ff',12);if(L.pz.step===3){L.pz.solved=true;toast('RIFT SEAL OPENED!');sfx('ach')}}else{L.pz.nodes.forEach(q=>q.lit=false);L.pz.step=0;toast('WRONG ORDER · TRY AGAIN');sfx('hurt')}}}}for(const s of L.sp)if(ov(hb,s))hurt();
+if(interact){interact=0;if(L.secrets){const secret=L.secrets.find(q=>!q.opened&&Math.abs(q.x-(p.x+10))<48&&Math.abs(q.y-(p.y+14))<62);if(secret){revealSecret(secret);return}}if(L.vaultMode){const puzzle=L.vaultPuzzles.find(q=>!q.solved&&q.nodes.some(n=>Math.abs(n.x-(p.x+10))<48&&Math.abs(n.y-(p.y+14))<54));if(puzzle){const n=puzzle.nodes.find(q=>!q.lit&&Math.abs(q.x-(p.x+10))<48&&Math.abs(q.y-(p.y+14))<54);if(n){if(n.v===puzzle.seq[puzzle.step]){n.lit=true;puzzle.step++;sfx('riddle');burst(n.x,n.y,'#8ff',16);if(puzzle.step===3){puzzle.solved=true;S.puzzlesFound=(S.puzzlesFound||0)+1;S.cash+=100;save();toast(puzzle.name+' SOLVED · +100 COINS');sfx('secret');if(L.vaultPuzzles.every(q=>q.solved)){L.pz.solved=true;toast('ALL FIVE SEALS OPEN · THE FINAL DOOR IS OPEN')}}}else{puzzle.nodes.forEach(q=>q.lit=false);puzzle.step=0;toast('WRONG MARK · READ THE CLUE AGAIN');sfx('hurt')}}}else toast('SEARCH FOR THE NEXT HIDDEN RUNE ROOM');return}}const trader=worldMode&&L.traders&&L.traders.find(q=>Math.abs(q.x-(p.x+10))<58&&Math.abs(q.y-(p.y+14))<70);if(trader){openShop();return}if(L.pz&&!L.pz.solved){const n=L.pz.nodes.find(q=>!q.lit&&Math.abs(q.x-p.x-10)<42&&Math.abs(q.y-p.y-14)<42);if(n){if(n.v===L.pz.seq[L.pz.step]){n.lit=true;L.pz.step++;sfx('coin');burst(n.x,n.y,'#8ff',12);if(L.pz.step===3){L.pz.solved=true;toast('RIFT SEAL OPENED!');sfx('ach')}}else{L.pz.nodes.forEach(q=>q.lit=false);L.pz.step=0;toast('WRONG ORDER · TRY AGAIN');sfx('hurt')}}}}for(const s of L.sp)if(ov(hb,s))hurt();
 for(const z of L.lz){const c=(Math.round(time*60)+z.ph)%150;if(c<60&&ov(hb,{x:z.x,y:0,w:10,h:z.y}))hurt()}
 for(const c of L.co)if(!c.got&&Math.abs(c.x-p.x-10)<22&&Math.abs(c.y-p.y-14)<26){c.got=1;coins++;if(coins%10===0){S.cash++;save()}sfx('coin');burst(c.x,c.y,'#fd4',5)}
 for(const d of (L.drops||[])){if(d.life>0){d.y+=Math.sin(tk/14+d.x)*.12;if(Math.abs(d.x-p.x-10)<28&&Math.abs(d.y-p.y-14)<30){d.life=0;S.cash+=d.coins;S.ammoReserve=(S.ammoReserve||0)+d.ammo;save();sfx('coin');toast('+10 COINS · +2 AMMO');burst(d.x,d.y,'#ffd84a',12)}}}
@@ -216,7 +278,7 @@ for(const q of shots){q.x+=q.vx;q.y+=q.vy;for(const e of L.en)if(e.a&&ov(q,e)){e
 for(let c=cpi+1;c<L.cp.length;c++)if(p.x>L.cp[c].x){cpi=c;saveProgress();burst(p.x,p.y,'#4f8',12);toast('CHECKPOINT · AUTO SAVED')}
 if(L.boss){if(meleeTicks>0&&L.b&&L.b.hp>0){const mh={x:p.face>0?p.x+p.w-2:p.x-48,y:p.y+2,w:50,h:p.h-4};if(ov(mh,L.b)&&L.b.inv<=0){L.b.hp-=comboStep===3?2:1;L.b.inv=18;burst(L.b.x+32,L.b.y+30,'#ffd36a',12)}}boss()}
 pr.forEach(q=>{q.x+=q.vx;q.y+=q.vy;if(q.gv)q.vy+=.12;if(ov(hb,q))hurt()});pr=pr.filter(q=>q.x>-50&&q.x<L.W*T+50&&q.y<VH+50);
-if(!L.boss&&(!L.pz||L.pz.solved)&&ov(p,L.goal))win();if(Math.floor(time*60)%300===0&&Math.floor(time*60)>0)saveProgress()
+if(!L.boss&&(!L.pz||L.pz.solved)&&(!L.vaultMode||L.vaultPuzzles.every(q=>q.solved))&&ov(p,L.goal))win();if(Math.floor(time*60)%300===0&&Math.floor(time*60)>0)saveProgress()
 if(worldMode){const rg=regionAt(p.x+10);if(rg&&rg.w!==L.w){L.w=rg.w;L.f=FE[rg.w];card=150;mus(rg.w);toast('DISCOVERED: '+rg.name.toUpperCase())}}cam+=(Math.max(0,Math.min(L.W*T-VW,p.x-VW/2+60))-cam)*.12}
 function boss(){const b=L.b,pt=PAT[L.w],ph=b.hp<=b.max/2?1:0,gy=11*T-b.h;if(b.inv>0)b.inv--;if(b.hp<=0){if(!b.dd){b.dd=1;burst(b.x+32,b.y+32,'#fff',60);sfx('win');setTimeout(win,900)}return}
 b.t++;
@@ -244,7 +306,7 @@ if(worldMode&&L.traders){for(const q of L.traders){const near=Math.abs(q.x-(p.x+
 for(const s of L.spr){g.fillStyle='#e44';g.fillRect(s.x+4,s.y,24,12);g.fillStyle='#fff';g.fillRect(s.x+4,s.y,24,3)}
 for(const s of L.sp){g.fillStyle='#ddd';for(let i=0;i<2;i++){g.beginPath();g.moveTo(s.x+i*12,s.y+s.h);g.lineTo(s.x+i*12+6,s.y);g.lineTo(s.x+i*12+12,s.y+s.h);g.fill()}}
 for(const z of L.lz){const k=(Math.round(time*60)+z.ph)%150,on=k<60;g.fillStyle='#333';g.fillRect(z.x-4,0,18,10);if(on){g.fillStyle='#ff3b6b';g.shadowColor='#f36';g.shadowBlur=14;g.fillRect(z.x,0,10,z.y);g.shadowBlur=0}else if(k>125){g.fillStyle='#f36a';g.fillRect(z.x+4,0,2,z.y)}}
-if(L.goal){const o=L.goal;if(L.pz&&!L.pz.solved){g.fillStyle='#51316f';g.fillRect(o.x+5,o.y,34,o.h);g.strokeStyle='#d8a6ff';g.lineWidth=3;g.strokeRect(o.x+5,o.y,34,o.h);g.fillStyle='#d8a6ff';g.beginPath();g.arc(o.x+22,o.y+o.h/2,7,0,Math.PI*2);g.fill()}else{g.fillStyle='#fff';g.fillRect(o.x+14,o.y,4,o.h);g.fillStyle='#4f8';g.beginPath();g.moveTo(o.x+18,o.y);g.lineTo(o.x+46,o.y+10+Math.sin(tk/8)*3);g.lineTo(o.x+18,o.y+22);g.fill()}}if(L.pz){for(const n of L.pz.nodes){g.fillStyle=n.lit?'#8ff':['#4cf','#ffd84a','#ff79c6'][n.v];g.shadowColor=g.fillStyle;g.shadowBlur=12;g.beginPath();g.arc(n.x,n.y,9+Math.sin(tk/8)*2,0,Math.PI*2);g.fill();g.shadowBlur=0}}
+if(L.goal){const o=L.goal;if(L.pz&&!L.pz.solved){g.fillStyle='#51316f';g.fillRect(o.x+5,o.y,34,o.h);g.strokeStyle='#d8a6ff';g.lineWidth=3;g.strokeRect(o.x+5,o.y,34,o.h);g.fillStyle='#d8a6ff';g.beginPath();g.arc(o.x+22,o.y+o.h/2,7,0,Math.PI*2);g.fill()}else{g.fillStyle='#fff';g.fillRect(o.x+14,o.y,4,o.h);g.fillStyle='#4f8';g.beginPath();g.moveTo(o.x+18,o.y);g.lineTo(o.x+46,o.y+10+Math.sin(tk/8)*3);g.lineTo(o.x+18,o.y+22);g.fill()}}if(L.pz){for(const n of (L.pz.nodes||[])){g.fillStyle=n.lit?'#8ff':['#4cf','#ffd84a','#ff79c6'][n.v];g.shadowColor=g.fillStyle;g.shadowBlur=12;g.beginPath();g.arc(n.x,n.y,9+Math.sin(tk/8)*2,0,Math.PI*2);g.fill();g.shadowBlur=0}}if(L.vaultPuzzles){for(const q of L.vaultPuzzles){for(const n of q.nodes){if(!q.solved&&Math.abs(n.x-p.x)<620){g.fillStyle=n.lit?'#fff':['#4cf','#ffd84a','#ff79c6'][n.v];g.shadowColor=g.fillStyle;g.shadowBlur=15;g.beginPath();g.arc(n.x,n.y,10+Math.sin(tk/8+n.v)*2,0,Math.PI*2);g.fill();g.shadowBlur=0}}}}if(L.secrets){for(const q of L.secrets){if(q.opened)continue;g.save();g.translate(q.x,q.y);g.strokeStyle='#a9a2bb';g.lineWidth=3;g.beginPath();g.moveTo(-13,-12);g.lineTo(-3,-3);g.lineTo(-9,7);g.moveTo(3,-15);g.lineTo(0,-5);g.lineTo(12,3);g.stroke();g.fillStyle='#8ff';g.shadowColor='#8ff';g.shadowBlur=13;g.beginPath();g.arc(0,-19,3+Math.sin(tk/8),0,Math.PI*2);g.fill();g.shadowBlur=0;g.restore();if(Math.abs(q.x-p.x)<100&&Math.abs(q.y-p.y)<90)txt('HIDDEN PASSAGE · E',q.x,q.y-30,10,'#9ff','center')}}
 if(!worldMode)for(const k of L.cp.slice(1)){g.fillStyle=cpi>=L.cp.indexOf(k)?'#4f8':'#888';g.fillRect(k.x,k.y-26,3,26);g.fillRect(k.x,k.y-26,14,9)}
 for(const q of L.co)if(!q.got){g.fillStyle='#fd4';g.beginPath();g.ellipse(q.x,q.y,Math.abs(Math.cos(tk/12+q.x))*7+2,8,0,0,7);g.fill()}for(const d of (L.drops||[]))if(d.life>0){g.fillStyle='#ffd84a';g.beginPath();g.arc(d.x+12,d.y+12,9,0,Math.PI*2);g.fill();g.fillStyle='#17202b';txt('10',d.x+12,d.y+16,10,'#17202b');g.fillStyle='#8ff';g.fillRect(d.x+14,d.y-5,7,12)}
 for(const s of L.st)if(!s.got){g.shadowColor='#fff';g.shadowBlur=12;star(s.x,s.y+Math.sin(tk/15)*3,14,'#ffe14a');g.shadowBlur=0}
@@ -255,30 +317,30 @@ if(!dead&&!(inv>0&&tk%6<3)){const sq=p.sq,ww=p.w*(2-sq),hh=p.h*sq,X=p.x+p.w/2,Y=
 // Original Ahmed hero: green top, denim jeans, sneakers and a custom blue cap.
 // Original blue Justice-style adventurer: a human hero, not a Sonic character.
 g.lineCap='round';g.lineJoin='round';
-const punch=meleeTicks>0, punchReach=punch?(comboStep===3?24:16):0, punchBob=punch?Math.sin(tk*.8)*2:0;
+const hero=HEROES[Math.max(0,Math.min(HEROES.length-1,S.hero||0))]||HEROES[0];const punch=meleeTicks>0, punchReach=punch?(comboStep===3?24:16):0, punchBob=punch?Math.sin(tk*.8)*2:0;
 // legs, dark trousers and blue runner boots
-g.fillStyle='#14243a';g.beginPath();g.roundRect(-9,-18,8,17,3);g.roundRect(1,-18,8,17,3);g.fill();
-g.fillStyle='#2369b2';g.beginPath();g.roundRect(-12+l,-5,13,7,3);g.roundRect(1-l,-5,13,7,3);g.fill();
+g.fillStyle=hero.pants;g.beginPath();g.roundRect(-9,-18,8,17,3);g.roundRect(1,-18,8,17,3);g.fill();
+g.fillStyle=hero.accent;g.beginPath();g.roundRect(-12+l,-5,13,7,3);g.roundRect(1-l,-5,13,7,3);g.fill();
 g.fillStyle='#d9f3ff';g.fillRect(-10+l,-2,8,2);g.fillRect(3-l,-2,8,2);
 // blue jacket and chest emblem
-g.fillStyle='#103d78';g.beginPath();g.roundRect(-12,-34,24,22,5);g.fill();
-g.fillStyle='#197bd0';g.beginPath();g.roundRect(-10,-33,20,18,4);g.fill();
-g.fillStyle='#8fe8ff';g.beginPath();g.moveTo(0,-29);g.lineTo(6,-23);g.lineTo(0,-17);g.lineTo(-6,-23);g.closePath();g.fill();
+g.fillStyle=hero.coat;g.beginPath();g.roundRect(-12,-34,24,22,5);g.fill();
+g.fillStyle=hero.coat;g.beginPath();g.roundRect(-10,-33,20,18,4);g.fill();
+g.fillStyle=hero.accent;g.beginPath();g.moveTo(0,-29);g.lineTo(6,-23);g.lineTo(0,-17);g.lineTo(-6,-23);g.closePath();g.fill();
 g.fillStyle='#174b88';g.fillRect(-1,-27,2,8);
 // rear arm and punching arm
 g.fillStyle='#15569c';g.beginPath();g.roundRect(-16,-31,7,15,3);g.fill();
 g.fillStyle='#f0c29e';g.beginPath();g.arc(-13,-14,3,0,Math.PI*2);g.fill();
 g.save();g.translate(11,-29+punchBob);if(punch)g.translate(punchReach,-1);g.rotate(punch?(comboStep===3?-.12:-.32):Math.sin(tk/8)*.08);
-g.fillStyle='#197bd0';g.beginPath();g.roundRect(-1,0,8,14,3);g.fill();
+g.fillStyle=hero.coat;g.beginPath();g.roundRect(-1,0,8,14,3);g.fill();
 g.fillStyle='#f0c29e';g.beginPath();g.roundRect(1,11,8,6,3);g.fill();g.restore();
 // neck and face
 g.fillStyle='#c88f68';g.fillRect(-3,-38,6,5);
-g.fillStyle='#efbd96';g.beginPath();g.roundRect(-9,-49,18,16,6);g.fill();
+g.fillStyle=hero.skin;g.beginPath();g.roundRect(-9,-49,18,16,6);g.fill();
 g.fillStyle='#fff';g.beginPath();g.ellipse(-3,-42,2.3,3,0,0,Math.PI*2);g.ellipse(4,-42,2.3,3,0,0,Math.PI*2);g.fill();
 g.fillStyle='#152a43';g.beginPath();g.arc(-2,-42,1.2,0,Math.PI*2);g.arc(5,-42,1.2,0,Math.PI*2);g.fill();
 g.strokeStyle='#8c4f3e';g.lineWidth=1.3;g.beginPath();g.moveTo(-2,-36);g.quadraticCurveTo(1,-34,4,-36);g.stroke();
 // original blue half-mask/visor and short swept hair silhouette
-g.fillStyle='#0b4b91';g.beginPath();g.roundRect(-10,-51,20,6,3);g.fill();
+g.fillStyle=hero.hair;g.beginPath();g.roundRect(-10,-51,20,6,3);g.fill();
 g.fillStyle='#42c9ff';g.beginPath();g.roundRect(-7,-49,6,2,1);g.roundRect(2,-49,6,2,1);g.fill();
 g.fillStyle='#123f79';g.beginPath();g.moveTo(-9,-50);g.lineTo(-7,-56);g.lineTo(0,-53);g.lineTo(7,-56);g.lineTo(10,-50);g.closePath();g.fill();
 g.restore()}shots.forEach(q=>{g.fillStyle='#8ff';g.shadowColor='#8ff';g.shadowBlur=16;g.beginPath();g.arc(q.x+q.w/2,q.y+q.h/2,q.w/2,0,Math.PI*2);g.fill();g.shadowBlur=0});ps.forEach(q=>{g.globalAlpha=Math.min(1,q.l/20);g.fillStyle=q.c;g.fillRect(q.x,q.y,4,4)});g.globalAlpha=1;g.restore();
