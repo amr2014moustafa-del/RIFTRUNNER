@@ -150,16 +150,33 @@ if(id==108){S.done=1;chk();st='end';E=0;mus(12);ui('');return}chk();
 const nx=L.l==10?-1:L.l==9?(L.w+1)*11:id+1;
 ui(`<h2>${L.boss?'BOSS DEFEATED!':'LEVEL CLEAR!'}</h2><p style="font-size:2em;margin:4px">${'★'.repeat(L.boss?3:stars)}${'☆'.repeat(3-(L.boss?3:stars))}</p><p>Score <b>${sc}</b> · Best ${S.b[id]} · Coins ${coins} · Time ${time.toFixed(1)}s</p><div class=row>${nx>=0?`<button class=g onclick="prep(${nx})">NEXT</button>`:''}<button onclick="prep(${id})">REPLAY</button><button onclick="sel(${L.w})">LEVEL SELECT</button></div>`)}
 let gpOK=true;let shots=[],shotClock=0,ammo=6,reloadTicks=0,interact=0;const spellNames=['VOLT NEEDLE','ARC LANCE','THUNDER FAN'];const spellCosts=[0,650,1450];const upgradeInfo=[['MAX HEALTH','hp',120,'Adds one heart'],['SPELL POWER','damage',150,'Stronger shots'],['SPELL FLOW','rate',130,'Shoot faster'],['MOVE SPEED','speed',110,'Move faster'],['JETPACK CORE','jet',320,'Longer and stronger electric boost']];function shopTile(icon,name,desc,action,buttonText,selected=false,disabled=false){return '<div class="shop-card"><div class="shop-art" aria-hidden="true">'+icon+'</div><strong>'+name+'</strong><small>'+desc+'</small><button class="s '+(selected?'g':'')+'" '+(disabled?'disabled':'')+' onclick="'+action+'">'+buttonText+'</button></div>'}
-function openShop(tab='home'){if(!['play','menu','sel','prep','shop'].includes(st))return;if(st!=='shop')shopReturn=st;st='shop';if(worldMode&&shopReturn==='play')saveProgress();let h='<div class="shop-panel"><div class="shop-title">RIFT MARKET</div><p class="shop-sub">'+tr('CHOOSE A DEPARTMENT','اختار قسم من المتجر')+'</p><div class="shop-wallet"><span>◈ '+tr('COINS','عملات')+': <b>'+S.cash+'</b></span><span>⚡ '+tr('VOLT CELLS','خلايا الطاقة')+': <b>'+(S.fuel||0)+'</b></span><span>▣ '+tr('AMMO','ذخيرة')+': <b>'+(S.ammoReserve||0)+'</b></span></div>';if(tab==='home'){h+='<div class="shop-tabs"><button class="g" onclick="openShop(\'skins\')">'+tr('SKINS','السكنات')+'</button><button onclick="openShop(\'gear\')">'+tr('GEAR & UPGRADES','الأدوات والتطويرات')+'</button></div><button onclick="closeShop()">'+tr('BACK','رجوع')+'</button></div>';ui(h);return}h+='<div class="shop-tabs"><button onclick="openShop(\'skins\')">'+tr('SKINS','السكنات')+'</button><button onclick="openShop(\'gear\')">'+tr('GEAR & UPGRADES','الأدوات والتطويرات')+'</button></div>';if(tab==='skins'){h+='<div class="shop-section-title">'+tr('CHARACTER SKINS','سكنات الشخصية')+'</div><div class="shop-grid">';SKIN.forEach((c,i)=>{const unlocked=tst()>=SKN[i];h+='<div class="shop-card"><div class="shop-art" style="color:'+c+'">◉</div><strong>'+tr('RIFT SKIN','سكن ريفت')+' '+(i+1)+'</strong><small>'+(unlocked?tr('Unlocked','مفتوح'):tr('Earn stars in classic stages','اجمع نجوم في المراحل'))+'</small><button '+(!unlocked?'disabled':'')+' onclick="S.sk='+i+';save();openShop(\'skins\')">'+(S.sk===i?tr('EQUIPPED','مُجهز'):tr('EQUIP','استخدم'))+'</button></div>'});h+='</div>'}else{h+='<div class="shop-section-title">'+tr('TOOLS & WEAPONS','الأدوات والأسلحة')+'</div><div class="shop-grid">';
-h+=shopTile('⚡','VOLT CELL','Jetpack power for five seconds.','buyFuel()','BUY · 110 COINS');
-h+=shopTile('🎯','AMMO PACK','Six extra shots for your equipped weapon.','buyAmmo()','BUY · 25 COINS');
-h+=shopTile('❤️','VITAL BREW','Restore one heart during a stage.','buyBrew()','BUY · 60 COINS');
-h+=shopTile('🔹','VOLT NEEDLE','Your reliable starter energy weapon.','buyWeapon(0)','EQUIPPED',S.weapon===0,true);
-h+=shopTile('⚡','ARC LANCE','A focused, faster piercing energy shot.','buyWeapon(1)',S.weapon>=1?'OWNED':'BUY · 650 COINS',S.weapon===1,S.weapon>=1);
-h+=shopTile('✴️','THUNDER FAN','A three-way burst for covering more space.','buyWeapon(2)',S.weapon>=2?'OWNED':'BUY · 1450 COINS',S.weapon===2,S.weapon>=2);
-h+='</div><div class="shop-section-title">'+tr('PERMANENT UPGRADES','تطويرات دائمة')+'</div><div class="shop-grid">';
-upgradeInfo.forEach(([n,k,c,d])=>{const lv=S.up[k]||0,cost=({hp:220,damage:280,rate:240,speed:190,jet:320}[k])+lv*170;h+=shopTile(k==='hp'?'💗':k==='damage'?'💥':k==='rate'?'🔋':'👟',n+' · LV '+lv,d,'buyUpgrade(\''+k+'\','+cost+')','UPGRADE · '+cost+' COINS',false,lv>=5)});
-h+='</div><button class="g" style="display:block;width:100%;margin-top:16px" onclick="openShop()">'+tr('SHOP HOME','الرئيسية')+'</button><button style="display:block;width:100%;margin-top:8px" onclick="closeShop()">'+tr('LEAVE SHOP','خروج')+'</button></div>';ui(h)}
+function openShop(tab='home'){
+ if(!['play','menu','sel','prep','shop'].includes(st))return;
+ if(st!=='shop')shopReturn=st;
+ st='shop';
+ if(worldMode&&shopReturn==='play')saveProgress();
+ let h=`<div class="shop-panel"><div class="shop-title">RIFT MARKET</div><p class="shop-sub">${tr('CHOOSE A DEPARTMENT','اختار قسم من المتجر')}</p><div class="shop-wallet"><span>◈ ${tr('COINS','عملات')}: <b>${S.cash}</b></span><span>⚡ ${tr('VOLT CELLS','خلايا الطاقة')}: <b>${S.fuel||0}</b></span><span>▣ ${tr('AMMO','ذخيرة')}: <b>${S.ammoReserve||0}</b></span></div>`;
+ if(tab==='home'){
+  h+=`<div class="shop-tabs"><button class="g" onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><button onclick="closeShop()">${tr('BACK','رجوع')}</button></div>`;
+ }else if(tab==='skins'){
+  h+=`<div class="shop-tabs"><button onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><div class="shop-section-title">${tr('CHARACTER SKINS','سكنات الشخصية')}</div><div class="shop-grid">`;
+  SKIN.forEach((c,i)=>{const unlocked=tst()>=SKN[i];h+=`<div class="shop-card"><div class="shop-art" style="color:${c}">◉</div><strong>${tr('RIFT SKIN','سكن ريفت')} ${i+1}</strong><small>${unlocked?tr('Unlocked','مفتوح'):tr('Earn stars in classic stages','اجمع نجوم في المراحل')}</small><button ${unlocked?'':'disabled'} onclick="S.sk=${i};save();openShop('skins')">${S.sk===i?tr('EQUIPPED','مُجهز'):tr('EQUIP','استخدم')}</button></div>`});
+  h+=`</div>`;
+ }else{
+  h+=`<div class="shop-tabs"><button onclick="openShop('skins')">${tr('SKINS','السكنات')}</button><button onclick="openShop('gear')">${tr('GEAR & UPGRADES','الأدوات والتطويرات')}</button></div><div class="shop-section-title">${tr('TOOLS & WEAPONS','الأدوات والأسلحة')}</div><div class="shop-grid">`;
+  h+=shopTile('⚡','VOLT CELL','Jetpack power for five seconds.','buyFuel()','BUY · 110 COINS');
+  h+=shopTile('🎯','AMMO PACK','Six extra shots for your equipped weapon.','buyAmmo()','BUY · 90 COINS');
+  h+=shopTile('❤️','VITAL BREW','Restore one heart during a stage.','buyBrew()','BUY · 140 COINS');
+  h+=shopTile('🔹','VOLT NEEDLE','Your reliable starter energy weapon.','buyWeapon(0)','EQUIPPED',S.weapon===0,true);
+  h+=shopTile('⚡','ARC LANCE','A focused, faster piercing energy shot.','buyWeapon(1)',S.weapon>=1?'OWNED':'BUY · 650 COINS',S.weapon===1,S.weapon>=1);
+  h+=shopTile('✴️','THUNDER FAN','A three-way burst for covering more space.','buyWeapon(2)',S.weapon>=2?'OWNED':'BUY · 1450 COINS',S.weapon===2,S.weapon>=2);
+  h+=`</div><div class="shop-section-title">${tr('PERMANENT UPGRADES','تطويرات دائمة')}</div><div class="shop-grid">`;
+  upgradeInfo.forEach(([n,k,c,d])=>{const lv=S.up[k]||0,cost=({hp:220,damage:280,rate:240,speed:190,jet:320}[k])+lv*170;h+=shopTile(k==='hp'?'💗':k==='damage'?'💥':k==='rate'?'🔋':k==='jet'?'⚡':'👟',n+' · LV '+lv,d,'buyUpgrade(\''+k+'\','+cost+')','UPGRADE · '+cost+' COINS',false,lv>=5)});
+  h+=`</div>`;
+ }
+ h+=`<button class="g" style="display:block;width:100%;margin-top:16px" onclick="openShop()">${tr('SHOP HOME','الرئيسية')}</button><button style="display:block;width:100%;margin-top:8px" onclick="closeShop()">${tr('LEAVE SHOP','خروج')}</button></div>`;
+ ui(h);
+}
 function buyAmmo(){if(S.cash<90){toast('Not enough coins');return}if((S.ammoReserve||0)>=60){toast('Ammo reserve full');return}S.cash-=90;S.ammoReserve=Math.min(60,(S.ammoReserve||0)+6);save();openShop();toast('6 energy shots purchased')}
 function buyBrew(){if(S.cash<140){toast('Not enough coins');return}S.cash-=140;S.brews=(S.brews||0)+1;save();if(shopReturn==='prep')prep(prepId);else openShop();toast('Vital Brew added')}
 function buyFuel(){if(S.cash<110){toast('Not enough coins');return}S.cash-=110;S.fuel=(S.fuel||0)+1;save();openShop();toast('Jetpack fuel added')}
