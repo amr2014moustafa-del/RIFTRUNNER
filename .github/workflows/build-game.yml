@@ -36,7 +36,7 @@ jobs:
           const fs = require('fs');
           const vm = require('vm');
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/i);
+          const match = html.match(/<script\b[^>]*>([\s\\S]*?)<\/script>/i);
           if (!match) throw new Error('No inline game script found in index.html');
           new vm.Script(match[1], { filename: 'index.html:inline-script' });
           console.log('Game JavaScript syntax: OK');
