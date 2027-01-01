@@ -269,7 +269,44 @@ for(let i=0;i<3;i++){g.fillStyle=phase==='sunset'?['#263755','#1c2b47','#111d34'
 for(let i=0;i<8;i++){const x=((i*157+tk*(.22+i%3*.035)-cx*.06)%(VW+180)+VW+180)%(VW+180)-70,y=58+(i%4)*39;g.fillStyle=phase==='sunset'?'rgba(190,190,210,.16)':'rgba(155,180,215,.12)';g.beginPath();g.ellipse(x,y,42,13,0,0,Math.PI*2);g.ellipse(x+25,y-7,28,17,0,0,Math.PI*2);g.ellipse(x+48,y,37,12,0,0,Math.PI*2);g.fill()}}
 function star(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
 function txt(s,x,y,sz,c,al){g.font=`bold ${sz}px Georgia,serif`;g.textAlign=al||'center';g.fillStyle=c;g.fillText(s,x,y)}
-function drawMotorcycle(){if(!worldMode||!L||!L.motorcycle)return;const m=L.motorcycle;if(!m.found&&Math.abs(p.x-m.x)>VW+100)return;const x=p.riding?p.x+p.w/2-12:m.x,y=p.riding?p.y+p.h-7:m.y;g.save();g.translate(x,y);g.lineWidth=3;g.strokeStyle='#e5efff';g.fillStyle='#182638';for(const wx of[0,29]){g.beginPath();g.arc(wx,0,7,0,Math.PI*2);g.fill();g.stroke()}g.strokeStyle='#ffb83e';g.beginPath();g.moveTo(6,-2);g.lineTo(15,-13);g.lineTo(28,-2);g.lineTo(6,-2);g.moveTo(15,-13);g.lineTo(22,-17);g.stroke();g.fillStyle='#4ca6e8';g.fillRect(12,-18,13,5);g.fillStyle='#dcecff';g.fillRect(22,-22,8,3);g.restore();if(!m.found&&Math.abs(p.x-m.x)<100)txt('SECRET MOTORCYCLE · PRESS E',m.x+14,m.y-30,10,'#ffe18a','center');}function drawWorldSetpieces(){if(!worldMode)return;const first=Math.floor(cam/190)-1,last=Math.floor((cam+VW)/190)+1;for(let i=first;i<=last;i++){const x=i*190+((i%3)*13),mid=x+82,reg=regionAt(mid);if(!reg)continue;const k=((i*7919)%17+17)%17,base=reg.w;g.save();g.globalAlpha=.72;if(base===0||base===3){g.fillStyle=base===0?'#173d36':'#17483c';g.fillRect(x+22,210+k%4*12,7,170);g.fillRect(x+7,235+k%3*9,36,7);g.fillStyle=base===0?'#2c7354':'#286c55';for(let j=0;j<4;j++){g.beginPath();g.ellipse(x+24+(j%2)*15,215+j*22,24-j*3,17,0,0,Math.PI*2);g.fill()}}else if(base===1||base===7){g.fillStyle=base===1?'#4a4237':'#253e55';g.fillRect(x+18,250,12,130);g.fillRect(x+65,220,15,160);g.fillRect(x+105,270,10,110);g.strokeStyle=base===1?'#b88a4e':'#35b9ce';g.lineWidth=5;g.beginPath();g.arc(mid,250,38,Math.PI,Math.PI*2);g.stroke();g.fillStyle='#d2a85c';g.fillRect(mid-3,230,6,45)}else if(base===2||base===6){g.fillStyle=base===2?'#536d83':'#344c70';g.beginPath();g.moveTo(x+5,380);g.lineTo(x+45,180+k%3*13);g.lineTo(x+90,380);g.fill();g.beginPath();g.moveTo(x+78,380);g.lineTo(x+120,225);g.lineTo(x+165,380);g.fill();g.fillStyle='#d8f5ff';g.fillRect(x+42,220+k%3*13,5,42)}else if(base===4||base===8){g.fillStyle=base===4?'#4a2c75':'#29203e';g.beginPath();g.moveTo(x+20,380);g.lineTo(x+48,220);g.lineTo(x+70,380);g.fill();g.beginPath();g.moveTo(x+92,380);g.lineTo(x+122,190+k%4*12);g.lineTo(x+150,380);g.fill();g.fillStyle=base===4?'#d98cff':'#8f78c8';g.shadowColor=g.fillStyle;g.shadowBlur=17;g.fillRect(x+47,280,4,30);g.fillRect(x+119,250,4,35)}else{g.fillStyle='#5a3b46';g.fillRect(x+24,220,15,160);g.fillRect(x+95,205,16,175);g.fillStyle='#c77d68';g.fillRect(x+18,215,28,9);g.fillRect(x+89,200,28,9);g.strokeStyle='#e5b17b';g.lineWidth=3;g.beginPath();g.moveTo(x+34,250);g.lineTo(x+103,250);g.stroke()}g.globalAlpha=.55;g.fillStyle=TH[base][2];g.shadowColor=g.fillStyle;g.shadowBlur=15;g.beginPath();g.arc(x+150,185+k%5*9,3+k%3,0,Math.PI*2);g.fill();g.restore()}}
+function drawMotorcycle(){
+ if(!worldMode||!L||!L.motorcycle)return;
+ const m=L.motorcycle;
+ if(!m.found&&Math.abs(p.x-m.x)>VW+100)return;
+ const x=p.riding?p.x+p.w/2-18:m.x,y=p.riding?p.y+p.h-7:m.y;
+ g.save();g.translate(x,y);
+ const pulse=.65+.35*Math.sin(tk/7);
+ // Rear and front wheels with metallic hubs and rotating spokes.
+ for(const wx of[0,40]){
+  g.fillStyle='#080d16';g.strokeStyle='#a9c8d8';g.lineWidth=2.5;
+  g.beginPath();g.arc(wx,0,9,0,Math.PI*2);g.fill();g.stroke();
+  g.strokeStyle='#6b8ca2';g.lineWidth=1.2;
+  for(let a=0;a<8;a++){const q=a*Math.PI/4+tk*.025;g.beginPath();g.moveTo(wx+Math.cos(q)*3,Math.sin(q)*3);g.lineTo(wx+Math.cos(q)*7,Math.sin(q)*7);g.stroke()}
+  g.fillStyle='#e8f8ff';g.beginPath();g.arc(wx,0,2.2,0,Math.PI*2);g.fill();
+ }
+ // Frame, swing arm and suspension.
+ g.lineCap='round';g.lineJoin='round';g.strokeStyle='#e0a33e';g.lineWidth=3.2;
+ g.beginPath();g.moveTo(3,-2);g.lineTo(15,-17);g.lineTo(36,-3);g.lineTo(3,-2);g.moveTo(15,-17);g.lineTo(23,-2);g.lineTo(40,-2);g.stroke();
+ g.strokeStyle='#72dff5';g.lineWidth=2;g.beginPath();g.moveTo(5,-4);g.lineTo(12,-13);g.moveTo(34,-4);g.lineTo(38,-15);g.stroke();
+ // Engine block and exhaust.
+ const eg=g.createLinearGradient(12,-13,30,-2);eg.addColorStop(0,'#9eb8c5');eg.addColorStop(1,'#314c60');
+ g.fillStyle=eg;g.strokeStyle='#d5e9f3';g.lineWidth=1.2;g.beginPath();g.roundRect(14,-12,14,10,3);g.fill();g.stroke();
+ g.strokeStyle='#c6d5dc';g.lineWidth=2;g.beginPath();g.moveTo(23,-5);g.lineTo(31,-1);g.lineTo(37,-1);g.stroke();
+ // Tank, seat, rear fairing and front fork.
+ g.fillStyle='#1676a9';g.strokeStyle='#9beaff';g.lineWidth=1.5;g.beginPath();g.moveTo(10,-19);g.quadraticCurveTo(17,-26,27,-19);g.lineTo(30,-12);g.lineTo(13,-11);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#111b2b';g.beginPath();g.roundRect(7,-23,13,4,2);g.fill();
+ g.fillStyle='#d54b45';g.beginPath();g.moveTo(3,-17);g.lineTo(9,-20);g.lineTo(13,-16);g.lineTo(7,-12);g.closePath();g.fill();
+ g.strokeStyle='#dcebf3';g.lineWidth=2.5;g.beginPath();g.moveTo(36,-3);g.lineTo(31,-22);g.lineTo(38,-25);g.stroke();
+ g.strokeStyle='#273c4c';g.lineWidth=4;g.beginPath();g.moveTo(31,-25);g.lineTo(42,-25);g.stroke();
+ // Bright headlamp and subtle ground glow.
+ g.fillStyle='#dffcff';g.shadowColor='#73eaff';g.shadowBlur=14*pulse;g.beginPath();g.arc(40,-19,3.2,0,Math.PI*2);g.fill();g.shadowBlur=0;
+ g.fillStyle='rgba(70,210,245,.12)';g.beginPath();g.ellipse(22,5,31,7,0,0,Math.PI*2);g.fill();
+ g.restore();
+ if(!m.found&&Math.abs(p.x-m.x)<100){
+  g.save();g.fillStyle='#071321dd';g.strokeStyle='#8beaff';g.lineWidth=1.5;g.fillRect(m.x-70,m.y-53,180,24);g.strokeRect(m.x-70,m.y-53,180,24);
+  txt('SECRET BIKE  ·  PRESS E',m.x+20,m.y-36,10,'#ffe18a','center');g.restore();
+ }
+}function drawWorldSetpieces(){if(!worldMode)return;const first=Math.floor(cam/190)-1,last=Math.floor((cam+VW)/190)+1;for(let i=first;i<=last;i++){const x=i*190+((i%3)*13),mid=x+82,reg=regionAt(mid);if(!reg)continue;const k=((i*7919)%17+17)%17,base=reg.w;g.save();g.globalAlpha=.72;if(base===0||base===3){g.fillStyle=base===0?'#173d36':'#17483c';g.fillRect(x+22,210+k%4*12,7,170);g.fillRect(x+7,235+k%3*9,36,7);g.fillStyle=base===0?'#2c7354':'#286c55';for(let j=0;j<4;j++){g.beginPath();g.ellipse(x+24+(j%2)*15,215+j*22,24-j*3,17,0,0,Math.PI*2);g.fill()}}else if(base===1||base===7){g.fillStyle=base===1?'#4a4237':'#253e55';g.fillRect(x+18,250,12,130);g.fillRect(x+65,220,15,160);g.fillRect(x+105,270,10,110);g.strokeStyle=base===1?'#b88a4e':'#35b9ce';g.lineWidth=5;g.beginPath();g.arc(mid,250,38,Math.PI,Math.PI*2);g.stroke();g.fillStyle='#d2a85c';g.fillRect(mid-3,230,6,45)}else if(base===2||base===6){g.fillStyle=base===2?'#536d83':'#344c70';g.beginPath();g.moveTo(x+5,380);g.lineTo(x+45,180+k%3*13);g.lineTo(x+90,380);g.fill();g.beginPath();g.moveTo(x+78,380);g.lineTo(x+120,225);g.lineTo(x+165,380);g.fill();g.fillStyle='#d8f5ff';g.fillRect(x+42,220+k%3*13,5,42)}else if(base===4||base===8){g.fillStyle=base===4?'#4a2c75':'#29203e';g.beginPath();g.moveTo(x+20,380);g.lineTo(x+48,220);g.lineTo(x+70,380);g.fill();g.beginPath();g.moveTo(x+92,380);g.lineTo(x+122,190+k%4*12);g.lineTo(x+150,380);g.fill();g.fillStyle=base===4?'#d98cff':'#8f78c8';g.shadowColor=g.fillStyle;g.shadowBlur=17;g.fillRect(x+47,280,4,30);g.fillRect(x+119,250,4,35)}else{g.fillStyle='#5a3b46';g.fillRect(x+24,220,15,160);g.fillRect(x+95,205,16,175);g.fillStyle='#c77d68';g.fillRect(x+18,215,28,9);g.fillRect(x+89,200,28,9);g.strokeStyle='#e5b17b';g.lineWidth=3;g.beginPath();g.moveTo(x+34,250);g.lineTo(x+103,250);g.stroke()}g.globalAlpha=.55;g.fillStyle=TH[base][2];g.shadowColor=g.fillStyle;g.shadowBlur=15;g.beginPath();g.arc(x+150,185+k%5*9,3+k%3,0,Math.PI*2);g.fill();g.restore()}}
 function draw(){tk++;if(st=='end'){drawEnd();return}
 if(!L||st=='menu'||st=='sel'||st=='set'&&!pausedFlag||st=='ach'||st=='cr'||st=='load'){if(tk%500==0)menuW=(menuW+1)%10;bg(menuW,tk*2);return}
 const w=L.w,c=TH[w];bg(w,cam);g.save();g.translate(-Math.round(cam),0);
