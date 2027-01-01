@@ -3,7 +3,6 @@ const path = require('path');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
-let splash;
 let win;
 
 function create() {
@@ -21,17 +20,7 @@ function create() {
 
   const icon = path.join(__dirname, 'icon.png');
 
-  splash = new BrowserWindow({
-    width: 520,
-    height: 300,
-    frame: false,
-    resizable: false,
-    alwaysOnTop: true,
-    icon,
-    backgroundColor: '#05050c'
-  });
-  splash.loadFile(path.join(__dirname, 'splash.html'));
-
+  // Open the actual game directly; skip the separate splash window and delay.
   win = new BrowserWindow({
     width: 1280,
     height: 720,
@@ -49,17 +38,14 @@ function create() {
     }
   });
 
-  win.loadFile(path.join(__dirname, 'index.html'));
-
   win.once('ready-to-show', () => {
-    setTimeout(() => {
-      if (splash && !splash.isDestroyed()) splash.close();
-      if (win && !win.isDestroyed()) {
-        win.show();
-        win.focus();
-      }
-    }, 1600);
+    if (win && !win.isDestroyed()) {
+      win.show();
+      win.focus();
+    }
   });
+
+  win.loadFile(path.join(__dirname, 'index.html'));
 
   win.webContents.on('will-navigate', event => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
