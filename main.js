@@ -1,12 +1,24 @@
-const { app, BrowserWindow, Menu, session } = require('electron');
+const { app, BrowserWindow, Menu, session, dialog } = require('electron');
 const path = require('path');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 let win;
+let windowShown = false;
+
+function showGame() {
+  if (!win || win.isDestroyed() || windowShown) return;
+  windowShown = true;
+  win.show();
+  win.focus();
+}
+
+function showStartupError(title, message) {
+  if (win && !win.isDestroyed()) showGame();
+  dialog.showErrorBox(title, message);
+}
 
 function create() {
-  // Keep the game fully offline: allow only local app resources.
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     const url = details.url;
     const isLocal = url.startsWith('file:') ||
@@ -17,10 +29,8 @@ function create() {
   });
 
   Menu.setApplicationMenu(null);
-
   const icon = path.join(__dirname, 'icon.png');
 
-  // Open the actual game directly; skip the separate splash window and delay.
   win = new BrowserWindow({
     width: 1280,
     height: 720,
@@ -28,7 +38,7 @@ function create() {
     minHeight: 300,
     show: false,
     icon,
-    backgroundColor: '#000000',
+    backgroundColor: '#101b2a',
     title: 'RIFTRUNNER',
     webPreferences: {
       contextIsolation: true,
@@ -38,15 +48,18 @@ function create() {
     }
   });
 
-  win.once('ready-to-show', () => {
-    if (win && !win.isDestroyed()) {
-      win.show();
-      win.focus();
+  win.once('ready-to-show', showGame);
+  win.webContents.once('did-finish-load', showGame);
+  win.webContents.on('did-fail-load', (event, code, description, url, isMainFrame) => {
+    if (isMainFrame) {
+      showStartupError('RIFTRUNNER could not load', description + ' (' + code + ')');
     }
   });
-
-  win.loadFile(path.join(__dirname, 'index.html'));
-
+  win.webContents.on('render-process-gone', (event, details) => {
+    showStartupError('RIFTRUNNER stopped unexpectedly',
+      'The game window stopped. Reason: ' + (details.reason || 'unknown') +
+      '. You can close the game and try again.');
+  });
   win.webContents.on('will-navigate', event => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('before-input-event', (event, input) => {
@@ -55,13 +68,26 @@ function create() {
       event.preventDefault();
     }
   });
+
+  win.loadFile(path.join(__dirname, 'index.html')).catch(error => {
+    showStartupError('RIFTRUNNER could not start', String(error && error.message || error));
+  });
+
+  // Fallback in case Chromium never emits ready-to-show.
+  setTimeout(() => {
+    if (win && !win.isDestroyed() && !windowShown) {
+      showGame();
+    }
+  }, 5000);
 }
 
 const lock = app.requestSingleInstanceLock();
 if (!lock) {
   app.quit();
 } else {
-  app.whenReady().then(create);
+  app.whenReady().then(create).catch(error => {
+    dialog.showErrorBox('RIFTRUNNER startup error', String(error && error.message || error));
+  });
 }
 
 app.on('window-all-closed', () => app.quit());
