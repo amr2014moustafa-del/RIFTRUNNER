@@ -36,9 +36,10 @@ jobs:
           const fs = require('fs');
           const vm = require('vm');
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/<script\b[^>]*>([\s\\S]*?)<\/script>/i);
-          if (!match) throw new Error('No inline game script found in index.html');
-          new vm.Script(match[1], { filename: 'index.html:inline-script' });
+          const start = html.indexOf('<script>');
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('No inline game script found in index.html');
+          new vm.Script(html.slice(start + 8, end), { filename: 'index.html:inline-script' });
           console.log('Game JavaScript syntax: OK');
           '@ | node
       - name: Build portable Windows game
