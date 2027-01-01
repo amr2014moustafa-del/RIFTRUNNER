@@ -44,7 +44,7 @@ function create() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      devTools: false
+      devTools: true
     }
   });
 
@@ -63,6 +63,11 @@ function create() {
   win.webContents.on('will-navigate', event => event.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('before-input-event', (event, input) => {
+    if (input.type === 'keyDown' && (input.key === 'F12' || (input.control && input.shift && input.key.toLowerCase() === 'i'))) {
+      win.webContents.openDevTools({ mode: 'detach' });
+      event.preventDefault();
+      return;
+    }
     if (input.type === 'keyDown' && input.key === 'F11') {
       win.setFullScreen(!win.isFullScreen());
       event.preventDefault();
